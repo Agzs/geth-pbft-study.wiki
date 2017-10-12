@@ -4,13 +4,18 @@
 
 #### 1、consensus/pbft/pbft-core.go
 * 注释`internalLock sync.Mutex`，在`fabric`中没有任何使用情况。
+
 * 在pbftCore结构体中添加`PBFT`中的`signer`、`signFn`、`lock`三个变量，用于保存签名函数(用于viewChange)。
+
 * 修改PrePrepare中的`BatchDigest -> BlockHash`和`RequestBatch -> Block`
 
 #### 2、consensus/pbft/pbft.go
 * 改写`sigHash()`函数，添加`types.ViewChange`参数，使其可以根据`nil`同时处理`types.Header`和`types.ViewChange`
+
 * 在`Authorize()`函数中，添加对`pbftCore.signer`和`pbftCore.signFn`的赋值，同样用于后期`viewChange.go`中`sign()`函数对于`viewChange`签名。
+
 * 增加`ecrecoverFromSignature(viewchange)`函数，用于从`viewchange.Signature`中恢复`signer`
+
 * 增加`pbftCore`方法`verifyViewChangeSig(viewchange)`，用于验证`viewchange`的签名，比较`viewchange.Signer`和调用`ecrecoverFromSignature(viewchange)`获取的`signer`是否相同。
 
 #### 3、eth/backend.go
@@ -35,6 +40,7 @@ source: ''
 
 #### 6、consensus/pbft/viewchange.go
 * 修改`processNewView2()`中存在的一些已知错误，可通过vscode查找`=>`查看
+
 * 改写所有的`instance.sign(vc)`和`instance.verify(vc)`的调用，可参考代码中的注释
 
 #### 7、core/types/pbft_messages.go
@@ -42,5 +48,7 @@ source: ''
 
 #### summary
 * 根据vscode提示的一些已知错误，进行修改。
+
 * 重写viewchange中用到的sign和verify
+
 大体思路：参照`clique`中的`sign`和`verify`函数进行仿写，由于`clique`中的`sign`只有授权节点可调用，并且作为`clique`的成员变量`signFn`保存起来，而在`pbft`中，`viewchange`的涉及这两个函数的调用发生在`pbftCore`的方法中，所以目前将`pbft`和`pbftCore`中都增加`signer`和`signFn`成员变量；由于后期需要验证签名，`clique`是通过恢复`signer`，验证`signer`来验证签名的，但是涉及到`snapshot`(该机制尚未深究)，目前验证签名的方法是：在`viewchange`中增加`signer`成员变量，在`signer`签名之前将`signer`保存到`viewchange`中，将其作为一部分进行签名，后期通过具体的签名恢复`signer`，比较这两个signer是否相同来验证签名。注：具体的签名恢复`signer`算法直接调用了`clique`中的方法，尚未验证和测试。
