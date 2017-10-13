@@ -4,6 +4,8 @@
 
 [10.12.viewchange签名](https://github.com/Agzs/geth-pbft-study/wiki/2017.10.12-viewchange%E4%B8%AD%E7%9A%84sign%E5%92%8Cverify)
 
+[10.13.仿Clique添加PBFT分支](https://github.com/Agzs/geth-pbft-study/wiki/2017.10.13-%E4%BB%BF%E7%85%A7Clique%E6%B7%BB%E5%8A%A0PBFT%E7%9B%B8%E5%BA%94%E5%88%86%E6%94%AF)
+
 ## go语言小记
 
 [内置函数append()](https://github.com/Agzs/geth-pbft-study/wiki/append()%E5%87%BD%E6%95%B0)
