@@ -8,7 +8,7 @@
 
 [snapshot](https://github.com/Agzs/geth-pbft-study/wiki/snapshot)
 
-[各种Store](https://github.com/Agzs/geth-pbft-study/wiki/%E5%90%84%E7%A7%8DStore]
+[各种Store](https://github.com/Agzs/geth-pbft-study/wiki/%E5%90%84%E7%A7%8DStore)
 
 ## go语言小记
 
