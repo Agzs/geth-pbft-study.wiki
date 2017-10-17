@@ -1,4 +1,4 @@
-[Home]()
+[Home](https://github.com/Agzs/geth-pbft-study/wiki)
 
 ## geth pbft开发
 
