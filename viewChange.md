@@ -1,4 +1,5 @@
 待完善。。。
+当主节点挂掉后就触发了viewchange协议。新的view要延续上一个view的最终状态，比如给此时收到的新请求编号，还有处理上一个view还没来得及完全处理号的请求。
 ## viewChange
 `viewchange`
 
@@ -31,3 +32,6 @@ type ViewChange_PQ struct {
 	View           uint64 `protobuf:"varint,3,opt,name=view" json:"view,omitempty"`
 }
 ```
+* Pset 保存上一个view中达到prepared状态的请求的一些信息。
+* Qset 记录在上一个view里到达pre-prepared状态的请求的一些信息。
+* 
