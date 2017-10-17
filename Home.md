@@ -1,7 +1,9 @@
 Welcome to the geth-pbft-study wiki!
 
-[guan fabric v0.6](https://github.com/Agzs/Hyperledger/wiki)
+Other docs:
 
-[tar fabric](https://github.com/yeongchingtarn/geth-pbft/wiki)
+[Agzs fabric v0.6](https://github.com/Agzs/Hyperledger/wiki)
 
-[wan geth](https://github.com/wanzhiguo/ethstudy/wiki)
+[yeongchingtarn fabric](https://github.com/yeongchingtarn/geth-pbft/wiki)
+
+[wanzhiguo geth](https://github.com/wanzhiguo/ethstudy/wiki)
