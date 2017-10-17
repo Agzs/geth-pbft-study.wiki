@@ -10,6 +10,8 @@
 
 [各种Store](https://github.com/Agzs/geth-pbft-study/wiki/%E5%90%84%E7%A7%8DStore)
 
+[viewChange](https://github.com/Agzs/geth-pbft-study/wiki/viewChange)
+
 ## go语言小记
 
 [内置函数append()](https://github.com/Agzs/geth-pbft-study/wiki/append()%E5%87%BD%E6%95%B0)
