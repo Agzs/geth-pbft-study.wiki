@@ -25,13 +25,8 @@ type ViewChange_PQ struct {
 	BlockHash      string `protobuf:"bytes,2,opt,name=block_hash,json=blockHash" json:"block_hash,omitempty"`
 	View           uint64 `protobuf:"varint,3,opt,name=view" json:"view,omitempty"`
 }
-
-type ViewChange_PQ struct {
-	SequenceNumber uint64 `protobuf:"varint,1,opt,name=sequence_number,json=sequenceNumber" json:"sequence_number,omitempty"`
-	BlockHash      string `protobuf:"bytes,2,opt,name=block_hash,json=blockHash" json:"block_hash,omitempty"`
-	View           uint64 `protobuf:"varint,3,opt,name=view" json:"view,omitempty"`
-}
 ```
 * Pset 保存上一个view中达到prepared状态的请求的一些信息。
 * Qset 记录在上一个view里到达pre-prepared状态的请求的一些信息。
-* 
+* Cset 保存(sequence_number, checkpoint)
+* h 是指 replica_i所保存的最近稳定的checkpoint的sequence number
