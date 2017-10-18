@@ -1,5 +1,7 @@
 待完善。。。
 当主节点挂掉后就触发了viewchange协议。新的view要延续上一个view的最终状态，比如给此时收到的新请求编号，还有处理上一个view还没来得及完全处理号的请求。
+
+> The basic idea behind the protocol is for the new primary to read information about stable and prepared certificates from a quorum and to propagate this information to the new view.
 ## viewChange
 `viewchange`
 
@@ -29,4 +31,7 @@ type ViewChange_PQ struct {
 * Pset 保存上一个view中达到prepared状态的请求的一些信息。
 * Qset 记录在上一个view里到达pre-prepared状态的请求的一些信息。
 * Cset 保存(sequence_number, checkpoint)
-* h 是指 replica_i所保存的最近稳定的checkpoint的sequence number
+* h 是指 replica_i所保存的最近稳定的checkpoint的sequence number，即代码中的low water mark。
+* H 即代码中的high water mark，且H = h + L，L为log size。
+* n 分配给消息的编号，h < n < H
+
