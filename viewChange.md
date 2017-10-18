@@ -28,8 +28,8 @@ type ViewChange_PQ struct {
 	View           uint64 `protobuf:"varint,3,opt,name=view" json:"view,omitempty"`
 }
 ```
-* Pset 保存上一个view中达到prepared状态的请求的一些信息。
-* Qset 记录在上一个view里到达pre-prepared状态的请求的一些信息。
+* Pset 保存上一个view中达到prepared状态的请求的一些信息。该集合只在发生viewchange时生效。
+* Qset 记录在上一个view里到达pre-prepared状态的请求的一些信息。该集合只在发生viewchange时生效。
 * Cset 保存(sequence_number, checkpoint)
 * h 是指 replica_i所保存的最近稳定的checkpoint的sequence number，即代码中的low water mark。
 * H 即代码中的high water mark，且H = h + L，L为log size。
