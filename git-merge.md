@@ -13,7 +13,7 @@
 ### 合并分支
 * 查看当前分支：`git branch`
 * 切换到目标分支`newpbft`：`git checkout newpbft` 
-* 将其他分支`guan`合并到目标分支`newpbft`：`git merge --no-ff -m "merge的相关信息，类似commit" guan` //在newpbft分之下进行
+* 将其他分支`guan`合并到目标分支`newpbft`：`git merge --no-ff -m "merge的相关信息，类似commit" guan` //在newpbft分支下进行
 * 若提示冲突，找到冲突文件，选择性保存，具体参考[解决分支冲突](https://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000/001375840202368c74be33fbd884e71b570f2cc3c0d1dcf000)
 
 ### 参考：
