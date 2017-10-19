@@ -14,6 +14,8 @@
 
 [viewChange](https://github.com/Agzs/geth-pbft-study/wiki/viewChange)
 
+[EnrollPrivKey&PeeID](https://github.com/Agzs/geth-pbft-study/wiki/EnrollPrivKey-and-PeeID)
+
 ## go语言小记
 
 [内置函数append()](https://github.com/Agzs/geth-pbft-study/wiki/append()%E5%87%BD%E6%95%B0)
