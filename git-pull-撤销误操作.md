@@ -17,4 +17,5 @@ fa3fb56 HEAD@{6}: commit: 1. change some errors about packages and vars
 ```
 
 2、然后用`git reset --hard HEAD@{n}`，（n是你要回退到的引用位置）回退。
+
 比如上图可运行 `git reset --hard 40a9a83`
