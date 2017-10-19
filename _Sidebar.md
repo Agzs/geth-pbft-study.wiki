@@ -19,3 +19,7 @@
 [内置函数append()](https://github.com/Agzs/geth-pbft-study/wiki/append()%E5%87%BD%E6%95%B0)
 
 [Comma-Ok断言](https://github.com/Agzs/geth-pbft-study/wiki/comma-ok)
+
+## dev
+
+[Git merge](https://github.com/Agzs/geth-pbft-study/wiki/git-merge)
