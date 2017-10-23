@@ -52,4 +52,10 @@ type qidx struct {
 }
 ```
 ### summary
-当其他节点发现主节点为恶意节点时，他们让自己的`view ++`(实际上指定了primary_Node=view % R，R为replica的总数)，然后`sendViewChange()`向其他replica广播，其他replica收到viewChange事件后，启动`recvViewChange()`函数，当同一个replica收集到同一个view的viewchange数量达到(pbftCore.N - pbftCore.f)时，会发送一个`viewChangeQuorumEvent`事件，然后在`processEvent()`函数中对应的case分支下，如果当前的replica为新的view下的primary，则会调用`sendNewView()`，然后广播`NewView`，其他replica收到`NewView`后进行处理调用`processNewView()`；若为其他replica，则直接调用`processNewView()`处理；在`processNewView()`中会对请求(也就是block)进行合法分配编号，然后在`processNewView2()`中为这些请求初始化`prePrepare`，最终返回`viewChangedEvent`事件。
+当其他节点发现主节点为恶意节点时，他们让自己的`view ++`(实际上指定了primary_Node=view % R，R为replica的总数)，然后`sendViewChange()`向其他replica广播
+
+其他replica收到viewChange事件后，启动`recvViewChange()`函数，当同一个replica收集到同一个view的viewchange数量达到(pbftCore.N - pbftCore.f)时，会发送一个`viewChangeQuorumEvent`事件
+
+在`processEvent()`函数中对应`viewChangeQuorumEvent`事件的case分支下，如果当前的replica为新的view下的primary，则会调用`sendNewView()`，然后广播`NewView`，其他replica收到`NewView`后进行处理调用`processNewView()`；若为其他replica，则直接调用`processNewView()`处理；
+
+在`processNewView()`中会对请求(也就是block)进行合法分配编号，然后在`processNewView2()`中为这些请求初始化`prePrepare`，最终返回`viewChangedEvent`事件。
