@@ -36,12 +36,13 @@ type ViewChange_PQ struct {
 * h 是指 replica_i所保存的最近稳定的checkpoint的sequence number，即代码中的low water mark。
 * H 即代码中的high water mark，且H = h + L，L为log size。
 * n 分配给消息的编号，h < n < H
+>对某个replica来说，它的低水位h等于它上一个stable checkpoint的编号，高水位H=h+L，L是指定的log数值，它一般是checkpoint周期K的常数倍（这个常数是比较小的， 比如2倍），这样即使该replica步伐很快，它处理的请求编号达到高水位H后也得停一停自己的脚步，等待其他的replica, 直到它的stable checkpoint发生变化，它才能继续向前。
 
 ```go
 type pbftCore struct {
 	...
-	pset          map[uint64]*ViewChange_PQ //=> (ViewChange_PQ.SequenceNumber, ViewChange_PQ)
-	qset          map[qidx]*ViewChange_PQ   //=> (qidx{ViewChange_PQ.BlockHash, ViewChange_PQ.SequenceNumber}, ViewChange_PQ)
+	pset  map[uint64]*ViewChange_PQ //=> (ViewChange_PQ.SequenceNumber, ViewChange_PQ)
+	qset  map[qidx]*ViewChange_PQ   //=> (qidx{ViewChange_PQ.BlockHash, ViewChange_PQ.SequenceNumber}, ViewChange_PQ)
         ...
 }
 type qidx struct {
