@@ -38,6 +38,7 @@ type ViewChange_PQ struct {
 * n 分配给消息的编号，h < n < H
 >对某个replica来说，它的低水位h等于它上一个stable checkpoint的编号，高水位H=h+L，L是指定的log数值，它一般是checkpoint周期K的常数倍（这个常数是比较小的， 比如2倍），这样即使该replica步伐很快，它处理的请求编号达到高水位H后也得停一停自己的脚步，等待其他的replica, 直到它的stable checkpoint发生变化，它才能继续向前。
 
+`viewchange`中PSet和QSet, 与pbftCore中的pset、qset关系密切：
 ```go
 type pbftCore struct {
 	...
@@ -50,3 +51,5 @@ type qidx struct {
 	n uint64
 }
 ```
+### summary
+当其他节点发现主节点为恶意节点时，他们让自己的`view ++`(实际上指定了primary_Node=view % R，R为replica的总数)，然后`sendViewChange()`向其他replica广播，其他replica收到viewChange事件后，启动`recvViewChange()`函数，当同一个replica收集到同一个view的viewchange数量达到(pbftCore.N - pbftCore.f)时，会发送一个`viewChangeQuorumEvent`事件，然后在`processEvent()`函数中对应的case分支下，如果当前的replica为新的view下的primary，则会调用`sendNewView()`，然后广播`NewView`，其他replica收到`NewView`后进行处理调用`processNewView()`；若为其他replica，则直接调用`processNewView()`处理；在`processNewView()`中会对请求(也就是block)进行合法分配编号，然后在`processNewView2()`中为这些请求初始化`prePrepare`，最终返回`viewChangedEvent`事件。
