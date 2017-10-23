@@ -1,6 +1,6 @@
-待完善。。。
+
 ## xxxStore
-`pbftCore`的成员变量`xxxStore`：blockStore、certStore、viewChangeStore、newViewStore。
+`pbftCore`的成员变量`xxxStore`：blockStore、certStore、viewChangeStore、newViewStore、checkpointStore。
 
 ### blockStore
 #### define
@@ -111,7 +111,7 @@ type ViewChange struct {
 ```	
 
 #### Usage
-
+`viewchangeStore`用于保存`viewchange`的信息，且仅在`recvViewChange(vc *ViewChange)`中被赋值，语句为`instance.viewChangeStore[vcidx{vc.View, vc.ReplicaId}] = vc`，其它的调用都只是获取其中的`viewChange`信息
 
 ### newViewStore
 #### define
@@ -128,4 +128,64 @@ type NewView struct {
 ```
 
 #### Usage
+`newViewStore`用于保存`NewView`，当同一个`view`的`viewchange`到达一定的的数量(instance.N - instance.f)后，就会产生`viewChangeQuorumEvent`，在收到 `viewChangeQuorumEvent`事件后, 会产生`NewView`的`send`操作
+>viewChangeQuorumEvent is returned to the event loop when a new ViewChange message is received which is part of a quorum cert
 
+`newViewStore`的赋值操作只在下面两个函数中进行：
+
+```go
+func (instance *pbftCore) sendNewView() events.Event {
+        ...
+	nv := &NewView{
+		View:      instance.view,
+		Vset:      vset,
+		Xset:      msgList,
+		ReplicaId: instance.id,
+	}
+	...
+	instance.newViewStore[instance.view] = nv
+	return instance.processNewView()
+}
+
+func (instance *pbftCore) recvNewView(nv *NewView) events.Event {
+	logger.Infof("Replica %d received new-view %d",instance.id, nv.View)
+	...
+	instance.newViewStore[nv.View] = nv
+	return instance.processNewView()
+}
+```
+
+### checkpointStore
+#### define
+`checkpointStore map[Checkpoint]bool      // track checkpoints as set`
+
+```go
+type Checkpoint struct {
+	SequenceNumber uint64 `protobuf:"varint,1,opt,name=sequence_number,json=sequenceNumber" json:"sequence_number,omitempty"`
+	ReplicaId      uint64 `protobuf:"varint,2,opt,name=replica_id,json=replicaId" json:"replica_id,omitempty"`
+	Id             string `protobuf:"bytes,3,opt,name=id" json:"id,omitempty"`   //=>checkpoint's name
+}
+```
+
+#### Usage
+`checkpointStore`用于保存`checkpoint`, `checkpoint`主要用于垃圾回收和`viewchange`中:
+>我们一连执行了K条请求，在第K条请求执行完时，向全网发起广播，告诉大家它已经将这K条执行完毕，要是大家反馈说这K条我们也执行完毕了，那就可以删除这K条的信息了，接下来再执行K条，完成后再发起一次广播，即每隔K条发起一次全网共识，这个概念叫checkpoint，每隔K条去征求一下大家的意见，要是获得了大多数的认同（a quorum certificate with 2 f + 1 CHECKPOINT messages (including its own)），就形成了一个 stable checkpoint（记录在第K条的编号）
+
+>We refer to the states produced by the execution of these requests as checkpoints and we say that a checkpoint with a proof is a stable checkpoint.
+
+`checkpointStore`的赋值操作仅在`recvCheckpoint()`函数中：
+```go
+func (instance *pbftCore) recvCheckpoint(chkpt *Checkpoint) events.Event {
+	logger.Debugf("Replica %d received checkpoint from replica %d, seqNo %d, digest %s", instance.id, chkpt.ReplicaId, chkpt.SequenceNumber, chkpt.Id)
+
+	...
+	instance.checkpointStore[*chkpt] = true
+
+	...
+	logger.Debugf("Replica %d found checkpoint quorum for seqNo %d, digest %s", instance.id, chkpt.SequenceNumber, chkpt.Id)
+
+	instance.moveWatermarks(chkpt.SequenceNumber)
+
+	return instance.processNewView()
+}
+```
