@@ -29,6 +29,7 @@ type ViewChange_PQ struct {
 }
 ```
 * Pset 保存上一个view中达到prepared状态的请求的一些信息。该集合只在发生viewchange时生效。
+>a quorum certificate with the PRE-PREPARE and 2 f matching PREPARE messages for sequence number n, view v, and request m，如果一个replica达到了英文所说的条件，那么我们就说该请求在这个replica上的状态是prepared
 * Qset 记录在上一个view里到达pre-prepared状态的请求的一些信息。该集合只在发生viewchange时生效。
 * Cset 保存(sequence_number, checkpoint)
 * h 是指 replica_i所保存的最近稳定的checkpoint的sequence number，即代码中的low water mark。
