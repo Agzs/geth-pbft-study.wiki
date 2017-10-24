@@ -8,6 +8,10 @@
 
 [10.16.moveStore()+doByzantine](https://github.com/Agzs/geth-pbft-study/wiki/10.16-moveStore()-and-doByzantine.)
 
+[10.24.新添加文件](https://github.com/Agzs/geth-pbft-study/wiki/10.24-push-summary)
+
+[10.25.](https://github.com/Agzs/geth-pbft-study/wiki/)
+
 [snapshot](https://github.com/Agzs/geth-pbft-study/wiki/snapshot)
 
 [各种Store](https://github.com/Agzs/geth-pbft-study/wiki/%E5%90%84%E7%A7%8DStore)
