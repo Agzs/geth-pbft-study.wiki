@@ -31,3 +31,5 @@
 [Git merge](https://github.com/Agzs/geth-pbft-study/wiki/git-merge)
 
 [Git pull撤销误操作](https://github.com/Agzs/geth-pbft-study/wiki/git-pull-%E6%92%A4%E9%94%80%E8%AF%AF%E6%93%8D%E4%BD%9C)
+
+[解决报错](https://github.com/Agzs/geth-pbft-study/wiki/solve-reported-error)
