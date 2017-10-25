@@ -10,7 +10,7 @@
 
 [10.24.新添加文件](https://github.com/Agzs/geth-pbft-study/wiki/10.24-push-summary)
 
-[10.25.](https://github.com/Agzs/geth-pbft-study/wiki/)
+[10.25.viewchange涉及函数的恢复](https://github.com/Agzs/geth-pbft-study/wiki/10.25.-push%E6%B1%87%E6%80%BB)
 
 [snapshot](https://github.com/Agzs/geth-pbft-study/wiki/snapshot)
 
