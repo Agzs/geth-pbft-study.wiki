@@ -1,6 +1,6 @@
 
 ## xxxStore
-`pbftCore`的成员变量`xxxStore`：blockStore、certStore、viewChangeStore、newViewStore、checkpointStore。
+`pbftCore`的成员变量`xxxStore`：blockStore、certStore、viewChangeStore、newViewStore、checkpointStore。这些store主要用于`recvXXX()`函数保存接收到的消息。
 
 ### blockStore
 #### define
