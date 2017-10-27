@@ -12,6 +12,8 @@
 
 [10.25.viewchange涉及函数的恢复](https://github.com/Agzs/geth-pbft-study/wiki/10.25.-push%E6%B1%87%E6%80%BB)
 
+[10.26_27编译问题](https://github.com/Agzs/geth-pbft-study/wiki/10.26-27-%E7%BC%96%E8%AF%91%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95)
+
 [snapshot](https://github.com/Agzs/geth-pbft-study/wiki/snapshot)
 
 [各种Store](https://github.com/Agzs/geth-pbft-study/wiki/%E5%90%84%E7%A7%8DStore)
