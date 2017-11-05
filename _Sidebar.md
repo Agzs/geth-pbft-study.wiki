@@ -16,6 +16,10 @@
 
 [10.28_31 运行问题](https://github.com/Agzs/geth-pbft-study/wiki/%E8%BF%90%E8%A1%8C%E4%B8%AD%E7%9A%84%E9%94%99%E8%AF%AF)
 
+[11.1_5运行问题](https://github.com/Agzs/geth-pbft-study/wiki/11.1_5%E8%BF%90%E8%A1%8C%E9%97%AE%E9%A2%98)
+
+[11.5 push汇总](https://github.com/Agzs/geth-pbft-study/wiki/11.5-push%E6%B1%87%E6%80%BB)
+
 [snapshot](https://github.com/Agzs/geth-pbft-study/wiki/snapshot)
 
 [各种Store](https://github.com/Agzs/geth-pbft-study/wiki/%E5%90%84%E7%A7%8DStore)
