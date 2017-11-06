@@ -20,7 +20,7 @@
 
 [11.5 push汇总](https://github.com/Agzs/geth-pbft-study/wiki/11.5-push%E6%B1%87%E6%80%BB)
 
-[11.6_now 挖块问题](https://github.com/Agzs/geth-pbft-study/wiki/Discard-block%E9%97%AE%E9%A2%98)
+[11.6_now 运行中的viewchange问题](https://github.com/Agzs/geth-pbft-study/wiki/%E8%BF%90%E8%A1%8C%E4%B8%AD%E7%9A%84viewchange%E9%97%AE%E9%A2%98)
 
 [snapshot](https://github.com/Agzs/geth-pbft-study/wiki/snapshot)
 
