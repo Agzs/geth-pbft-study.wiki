@@ -32,6 +32,8 @@
 
 ## 测试
 
+[想到的bug](https://github.com/Agzs/geth-pbft-study/wiki/%E7%B3%BB%E7%BB%9F%E5%AD%98%E5%9C%A8%E7%9A%84bug)
+
 [交易测试](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BA%A4%E6%98%93%E6%B5%8B%E8%AF%95)
 
 ## go语言小记
