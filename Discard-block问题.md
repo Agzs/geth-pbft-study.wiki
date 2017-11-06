@@ -81,7 +81,7 @@ manager.fastSync被设置为1了，所以提示`Discarded bad propagated block`�
 
 具体原因未知，但是在clique中任意两个点运行`admin.addPeer()`，两两互联后，该问题消失。
 
-后继续查找原因，发现`pbft`中使用了clique中的`snap.Recents`，该变量用于标记最近签名的`signer`，如果该`signer`近期签过名，后期便不能再次签名，会返回`errUnauthorized`，主要有以下三个地方存在这个问题：
+后继续查找原因，发现`pbft`中使用了clique中的`snap.Recents`，该变量用于标记最近签名的`signer`，如果该`signer`近期签过名，后期便不能再次签名，会返回`errUnauthorized`，主要有以下三个地方存在这个问题（添加注释部分）：
 ```go
 func (c *PBFT) verifySeal(chain consensus.ChainReader, header *types.Header, parents []*types.Header) error {
 	...
@@ -120,37 +120,13 @@ func (c *PBFT) Seal(chain consensus.ChainReader, block *types.Block, stop <-chan
 	// 	}
 	// }
 
-	// Sweet, the protocol permits us to sign the block, wait for our time
-	delay := time.Unix(header.Time.Int64(), 0).Sub(time.Now())
-	if header.Difficulty.Cmp(diffNoTurn) == 0 {
-		// It's not our turn explicitly to sign, delay it a bit
-		wiggle := time.Duration(len(snap.Signers)/2+1) * wiggleTime
-		delay += time.Duration(rand.Int63n(int64(wiggle)))
-
-		log.Trace("Out-of-turn signing requested", "wiggle", common.PrettyDuration(wiggle))
-	}
-	log.Trace("Waiting for slot to sign and propagate", "delay", common.PrettyDuration(delay))
-
-	select {
-	// case <-stop:
-	// 	return nil, nil
-	case <-time.After(delay):
-	}
+	...
 	// Sign all the things!
 	sighash, err := signFn(accounts.Account{Address: signer}, sigHash(header, nil).Bytes()) //=> TODO. --Agzs
-	if err != nil {
-		return nil, err
-	}
-	copy(header.Extra[len(header.Extra)-extraSeal:], sighash)
-
-	///        return block.WithSeal(header), nil
-	///     TODO: start PBFT consensus with the signed candidate block. --Zhiguo
+	...
 	newBlock := block.WithSeal(header)
-	//preprepare := blockToPrePrepare(newBlock)
-	//c.pbft.sendPrePrepare(preprepare)
-
-	c.pbft.recvRequestBlock(newBlock) //=> this is starting PBFT. --Agzs
-	//=> c.pbft.sendPrePrepare(newBlock)
+	
+	c.pbft.recvRequestBlock(newBlock) 
 
 	/// TODO: wait until the commit messages are received by 2/3 PBFT nodes, then return the block --Zhiguo
 	select {
