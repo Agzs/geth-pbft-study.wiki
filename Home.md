@@ -7,3 +7,9 @@ Other docs:
 [yeongchingtarn fabric](https://github.com/yeongchingtarn/geth-pbft/wiki)
 
 [wanzhiguo geth](https://github.com/wanzhiguo/ethstudy/wiki)
+
+Test example:
+
+[pbft运行样例](https://github.com/Agzs/pbft)
+
+[初始化的rocksDB文件](https://github.com/Agzs/hyperledgerRocksDB)
