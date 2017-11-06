@@ -1,4 +1,4 @@
-### 同步区块模式问题
+### 1、同步区块模式问题
 
 signer1成功挖出区块1：
 ```go
@@ -82,3 +82,19 @@ manager.fastSync被设置为1了，所以提示`Discarded bad propagated block`
 * 解决方法
 
 目前正在解决中。。。
+
+### 2、权限问题
+
+在问题1没解决的基础上，关闭各终端，然后重新运行geth，又遇到新问题：
+
+signer1报错：
+```go
+INFO [11-06|10:57:37] Successfully sealed new block            number=2 hash=205067…39e5d8
+INFO [11-06|10:57:37] 🔨 mined potential block                  number=2 hash=205067…39e5d8
+ERROR[11-06|10:57:37] Failed to prepare header for mining      err=unauthorized
+```
+signer2报错：
+```go
+INFO [11-06|10:57:37] Imported new chain segment               blocks=1 txs=0 mgas=0.000 elapsed=220.297µs mgasps=0.000 number=2 hash=205067…39e5d8
+ERROR[11-06|10:57:37] Failed to prepare header for mining      err=unauthorized
+```
