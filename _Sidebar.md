@@ -20,6 +20,8 @@
 
 [11.5 push汇总](https://github.com/Agzs/geth-pbft-study/wiki/11.5-push%E6%B1%87%E6%80%BB)
 
+[11.6_now 挖块问题](https://github.com/Agzs/geth-pbft-study/wiki/Discard-block%E9%97%AE%E9%A2%98)
+
 [snapshot](https://github.com/Agzs/geth-pbft-study/wiki/snapshot)
 
 [各种Store](https://github.com/Agzs/geth-pbft-study/wiki/%E5%90%84%E7%A7%8DStore)
