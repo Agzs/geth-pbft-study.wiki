@@ -77,9 +77,32 @@ func NewProtocolManager(config *params.ChainConfig, mode downloader.SyncMode, ne
 	return manager, nil
 }
 ```
-manager.fastSync被设置为1了，所以提示`Discarded bad propagated block`，测试clique的时候，遇到同样的问题。
+manager.fastSync被设置为1了，这是ethereum的默认配置。经查找代码发现，只有执行`inserter`函数才会提示`Discarded bad propagated block`，而`inserter`函数被赋值给`Fetcher.insertChain`，最终在insert()中被调用：
+```go
+func (f *Fetcher) insert(peer string, block *types.Block) {
+	hash := block.Hash()
 
-具体原因未知，但是在clique中任意两个点运行`admin.addPeer()`，两两互联后，该问题消失。
+	// Run the import on a new thread
+	log.Debug("Importing propagated block", "peer", peer, "number", block.Number(), "hash", hash)
+	go func() {
+		...
+		if _, err := f.insertChain(types.Blocks{block}); err != nil {
+			log.Debug("Propagated block import failed", "peer", peer, "number", block.Number(), "hash", hash, "err", err)
+			return
+		}
+		// If import succeeded, broadcast the block
+		propAnnounceOutTimer.UpdateSince(block.ReceivedAt)
+		go f.broadcastBlock(block, false)
+
+		// Invoke the testing hook if needed
+		if f.importedHook != nil {
+			f.importedHook(block)
+		}
+	}()
+}
+```
+
+测试clique的时候，遇到同样的问题，具体原因未知，但是在clique中任意两个点运行`admin.addPeer()`，两两互联后，该问题消失。
 
 后继续查找原因，发现`pbft`中使用了clique中的`snap.Recents`，该变量用于标记最近签名的`signer`，如果该`signer`近期签过名，后期便不能再次签名，会返回`errUnauthorized`，主要有以下三个地方存在这个问题（添加注释部分）：
 ```go
