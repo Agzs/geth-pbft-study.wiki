@@ -93,8 +93,42 @@ INFO [11-06|10:57:37] Successfully sealed new block            number=2 hash=205
 INFO [11-06|10:57:37] 🔨 mined potential block                  number=2 hash=205067…39e5d8
 ERROR[11-06|10:57:37] Failed to prepare header for mining      err=unauthorized
 ```
-signer2报错：
+signer2报错，其他signer类似：
 ```go
 INFO [11-06|10:57:37] Imported new chain segment               blocks=1 txs=0 mgas=0.000 elapsed=220.297µs mgasps=0.000 number=2 hash=205067…39e5d8
 ERROR[11-06|10:57:37] Failed to prepare header for mining      err=unauthorized
+```
+如果正常的话，signer2应该import的blocks的数目为2，并且signer1不会出现未授权情况。
+
+测试clique正常运行情况：
+
+signer1运行结果：
+```go
+> miner.start()
+INFO [11-06|11:10:10] Transaction pool price threshold updated price=18000000000
+INFO [11-06|11:10:10] Starting mining operation 
+null
+> INFO [11-06|11:10:10] Commit new mining work                   number=22 txs=0 uncles=0 elapsed=113.333µs
+INFO [11-06|11:10:10] Successfully sealed new block            number=22 hash=af7e9b…d34f0c
+INFO [11-06|11:10:10] 🔨 mined potential block                  number=22 hash=af7e9b…d34f0c
+INFO [11-06|11:10:10] Commit new mining work                   number=23 txs=0 uncles=0 elapsed=408.973µs
+> admin.addPeer("enode://996058eac555decf228b31699553d28fb1f65fb116f6d98b18b9f42d4d65498a4f9db808ace34211e3b7fad627f028f6c7fdd39b745aa3cdca2ca367ac51b362@127.0.0.1:2000")
+INFO [11-06|11:10:20] Successfully sealed new block            number=23 hash=0c3286…2bd8eb
+INFO [11-06|11:10:20] 🔨 mined potential block                  number=23 hash=0c3286…2bd8eb
+INFO [11-06|11:10:20] Commit new mining work                   number=24 txs=0 uncles=0 elapsed=391.673µs
+INFO [11-06|11:10:30] Successfully sealed new block            number=24 hash=383202…0d2002
+INFO [11-06|11:10:30] 🔨 mined potential block                  number=24 hash=383202…0d2002
+INFO [11-06|11:10:30] Commit new mining work                   number=25 txs=0 uncles=0 elapsed=379.078µs
+
+true
+```
+node1运行结果：
+```go
+INFO [11-06|11:10:38] Imported new chain segment               blocks=4 txs=0 mgas=0.000 elapsed=1.844ms mgasps=0.000 number=24 hash=383202…0d2002 ignored=4
+INFO [11-06|11:10:40] Read the next message from the remote peer in pm.handleMsg() 
+INFO [11-06|11:10:40] handleMsg() ---NewBlockMsg----------- 
+INFO [11-06|11:10:40] Read the next message from the remote peer in pm.handleMsg() 
+INFO [11-06|11:10:40] handleMsg() ---NewBlockHashesMsg----------- 
+INFO [11-06|11:10:40] Imported new chain segment               blocks=1 txs=0 mgas=0.000 elapsed=292.206µs mgasps=0.000 number=25 hash=c0e8f4…e9449d
+
 ```
