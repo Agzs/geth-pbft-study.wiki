@@ -100,7 +100,7 @@ ERROR[11-06|10:57:37] Failed to prepare header for mining      err=unauthorized
 ```
 如果正常的话，signer2应该import的blocks的数目为2，并且signer1不会出现未授权情况。
 
-** 测试clique正常运行情况 **：
+**测试clique正常运行情况**：
 
 signer1运行结果：
 ```go
