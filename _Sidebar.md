@@ -30,6 +30,10 @@
 
 [EnrollPrivKey and PeeID](https://github.com/Agzs/geth-pbft-study/wiki/EnrollPrivKey-and-PeeID)
 
+## 测试
+
+[交易测试](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BA%A4%E6%98%93%E6%B5%8B%E8%AF%95)
+
 ## go语言小记
 
 [内置函数append()](https://github.com/Agzs/geth-pbft-study/wiki/append()%E5%87%BD%E6%95%B0)
