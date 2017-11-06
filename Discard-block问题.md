@@ -77,15 +77,120 @@ func NewProtocolManager(config *params.ChainConfig, mode downloader.SyncMode, ne
 	return manager, nil
 }
 ```
-manager.fastSync被设置为1了，所以提示`Discarded bad propagated block`
+manager.fastSync被设置为1了，所以提示`Discarded bad propagated block`，测试clique的时候，遇到同样的问题。
+
+具体原因未知，但是在clique中任意两个点运行`admin.addPeer()`，两两互联后，该问题消失。
+
+后继续查找原因，发现`pbft`中使用了clique中的`snap.Recents`，该变量用于标记最近签名的`signer`，如果该`signer`近期签过名，后期便不能再次签名，会返回`errUnauthorized`，主要有以下三个地方存在这个问题：
+```go
+func (c *PBFT) verifySeal(chain consensus.ChainReader, header *types.Header, parents []*types.Header) error {
+	...
+	// for seen, recent := range snap.Recents {
+	// 	if recent == signer {
+	// 		// Signer is among recents, only fail if the current block doesn't shift it out
+	// 		if limit := uint64(len(snap.Signers)/2 + 1); seen > number-limit {
+	// 			return errUnauthorized
+	// 		}
+	// 	}
+	// }
+	// Ensure that the difficulty corresponds to the turn-ness of the signer
+	inturn := snap.inturn(header.Number.Uint64(), signer)
+	if inturn && header.Difficulty.Cmp(diffInTurn) != 0 {
+		return errInvalidDifficulty
+	}
+	if !inturn && header.Difficulty.Cmp(diffNoTurn) != 0 {
+		return errInvalidDifficulty
+	}
+	return nil
+}
+```
+```go
+func (c *PBFT) Seal(chain consensus.ChainReader, block *types.Block, stop <-chan struct{}) (*types.Block, error) {
+	...
+	//=> --Agzs
+	// // If we're amongst the recent signers, wait for the next block
+	// for seen, recent := range snap.Recents {
+	// 	if recent == signer {
+	// 		// Signer is among recents, only wait if the current block doesn't shift it out
+	// 		if limit := uint64(len(snap.Signers)/2 + 1); number < limit || seen > number-limit {
+	// 			log.Info("Signed recently, must wait for others")
+	// 			<-stop
+	// 			return nil, nil
+	// 		}
+	// 	}
+	// }
+
+	// Sweet, the protocol permits us to sign the block, wait for our time
+	delay := time.Unix(header.Time.Int64(), 0).Sub(time.Now())
+	if header.Difficulty.Cmp(diffNoTurn) == 0 {
+		// It's not our turn explicitly to sign, delay it a bit
+		wiggle := time.Duration(len(snap.Signers)/2+1) * wiggleTime
+		delay += time.Duration(rand.Int63n(int64(wiggle)))
+
+		log.Trace("Out-of-turn signing requested", "wiggle", common.PrettyDuration(wiggle))
+	}
+	log.Trace("Waiting for slot to sign and propagate", "delay", common.PrettyDuration(delay))
+
+	select {
+	// case <-stop:
+	// 	return nil, nil
+	case <-time.After(delay):
+	}
+	// Sign all the things!
+	sighash, err := signFn(accounts.Account{Address: signer}, sigHash(header, nil).Bytes()) //=> TODO. --Agzs
+	if err != nil {
+		return nil, err
+	}
+	copy(header.Extra[len(header.Extra)-extraSeal:], sighash)
+
+	///        return block.WithSeal(header), nil
+	///     TODO: start PBFT consensus with the signed candidate block. --Zhiguo
+	newBlock := block.WithSeal(header)
+	//preprepare := blockToPrePrepare(newBlock)
+	//c.pbft.sendPrePrepare(preprepare)
+
+	c.pbft.recvRequestBlock(newBlock) //=> this is starting PBFT. --Agzs
+	//=> c.pbft.sendPrePrepare(newBlock)
+
+	/// TODO: wait until the commit messages are received by 2/3 PBFT nodes, then return the block --Zhiguo
+	select {
+	case <-stop:
+		log.Info("Stop PBFT algorithm!")
+		return nil, nil
+	case <-c.finishedChan:
+		//c.pbft.lastExec = newBlock.Header().Number.Uint64() //=>TODO. lastExec. --Agzs
+		return newBlock, nil
+	}
+
+	///        return nil, nil
+
+}
+```
+```go
+func (s *Snapshot) apply(headers []*types.Header) (*Snapshot, error) {
+	...
+		// for _, recent := range snap.Recents {
+		// 	if recent == signer {
+		// 		return nil, errUnauthorized
+		// 	}
+		// }
+	...
+}
+
+```
+由于返回了`errUnauthorized`，其后语句无法正常进行，所以会造成该错误。
 
 * 解决方法
 
-目前正在解决中。。。
+注释掉上述三个地方的`snap.Recents`中返回`errUnauthorized`的for循环，如上所示。
+
+
 
 ### 2、权限问题
 
-在问题1没解决的基础上，关闭各终端，然后重新运行geth，又遇到新问题：
+在**问题1没解决**的基础上，猜想问题1解决后，该问题应该会解决。
+
+关闭各终端，然后重新运行geth，又遇到新问题：
 
 signer1报错：
 ```go
@@ -132,3 +237,6 @@ INFO [11-06|11:10:40] handleMsg() ---NewBlockHashesMsg-----------
 INFO [11-06|11:10:40] Imported new chain segment               blocks=1 txs=0 mgas=0.000 elapsed=292.206µs mgasps=0.000 number=25 hash=c0e8f4…e9449d
 
 ```
+
+* 解决方法
+问题1解决后，该问题不存在。。。。。。。
