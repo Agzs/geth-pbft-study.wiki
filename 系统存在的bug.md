@@ -24,3 +24,6 @@ VP个数不同，共识成功的时间不同，控制VP个数，3 < n < X ?
 
 ### 8、主节点分配编号问题
 还未测试编号上限，可能会出错
+
+### 9、安全问题
+通过puppeth配置，生成.json文件，比如命名为pbft.json，然后通过`geth --datadir pbft/node2/data init pbft.json`初始化创世区块，该文件是可编辑的，可随便更改signer和余额。
