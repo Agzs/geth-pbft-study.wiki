@@ -69,6 +69,7 @@ my.zip
 Once you've made your commits, push your files to the Git remote:
 
 ```bash
+$ git remote add origin https://github.com/Agzs/gopath.git
 $ git push origin master
 Sending my.zip
 LFS: 12.58 MB / 12.58 MB  100.00 %
@@ -81,7 +82,13 @@ To https://github.com/git-lfs/git-lfs-test
    67fcf6a..47b2002  master -> master
 ```
 
-### 5、Need Help?
+### 5、clone到本地
+
+```bash
+git lfs clone https://github.com/Agzs/gopath.git
+```
+
+### 6、Need Help?
 
 You can get help on specific commands directly:
 
