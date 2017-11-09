@@ -26,8 +26,9 @@ error: failed to push some refs to 'https://github.com/Agzs/gopath.git'
 下载链接：https://github.com/git-lfs/git-lfs/releases/download/v2.3.4/git-lfs-linux-amd64-2.3.4.tar.gz
 
 ### 2、解压
-
+```bash
 tar -C ./ -xzf git-lfs-linux-amd64-2.3.4.tar.gz
+```
 
 ### 3、运行.sh文件
 
