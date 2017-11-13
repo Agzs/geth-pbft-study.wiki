@@ -2,7 +2,7 @@
 
 ## geth pbft开发
 
-[11.6_now 运行中的viewchange问题](https://github.com/Agzs/geth-pbft-study/wiki/%E8%BF%90%E8%A1%8C%E4%B8%AD%E7%9A%84viewchange%E9%97%AE%E9%A2%98)
+[11.12_now 配置文件问题](https://github.com/Agzs/geth-pbft-study/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
 
 ## 汇总
 
