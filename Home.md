@@ -16,4 +16,6 @@ Test example:
 
 [geth-client](https://github.com/Agzs/geth-client)
 
+[geth-pbft](https://github.com/Agzs/geth-pbft-exe)
+
 [gopath配置](https://github.com/Agzs/gopath)
