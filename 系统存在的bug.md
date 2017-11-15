@@ -8,8 +8,11 @@
 
 初步设想：peer间定期广播自己保存的peer，类似同步区块的过程。
 
+后期实现过程中，参考pbftMessage的传递读取过程，编写了peerMsg的相关代码，但是peerMsg可以正常发送；读取的时候，可以读取peer的个数，但是无法读取出具体的peer值，由于peer结构体的定义中包含过多的interface成员变量，导致无法正确解码，这一错误和之前pbftMessage中的payload问题相似。目前正在研究p2p中的AddPeer()。
+
 ### 2、pbftID问题
 ~不管什么用户，即使没有指定，也会默认为0？ 做两套系统？普通用户版的不存在seal和processEvent中的PBFT操作？~
+
 另做一套系统，普通用户只能广播和接收处理block和tx的消息，无法响应pbft的消息，已实现。
 
 ~### 3、普通节点问题
