@@ -35,3 +35,5 @@
 [解决报错](https://github.com/Agzs/geth-pbft-study/wiki/solve-reported-error)
 
 [git上传大文件](https://github.com/Agzs/geth-pbft-study/wiki/git-lfs-%E4%B8%8A%E4%BC%A0%E5%A4%A7%E4%BA%8E100MB%E6%96%87%E4%BB%B6)
+
+[librocksdb.so.4.1共享库问题](https://github.com/Agzs/geth-pbft-study/wiki/%E5%AE%89%E8%A3%85librocksdb.so.4.1%E7%9A%84%E5%85%B1%E4%BA%AB%E5%BA%93)
