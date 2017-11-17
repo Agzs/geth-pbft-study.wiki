@@ -2,6 +2,10 @@
 
 ## geth pbft开发
 
+[搭建编译环境](https://github.com/Agzs/geth-pbft-study/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
+
+[解析addPeer操作](https://github.com/Agzs/geth-pbft-study/wiki/addPeer%E6%93%8D%E4%BD%9C%E8%A7%A3%E6%9E%90)
+
 [11.12_15 配置文件问题](https://github.com/Agzs/geth-pbft-study/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
 
 [11.15_now peer共享连接问题](https://github.com/Agzs/geth-pbft-study/wiki/peer%E5%85%B1%E4%BA%AB%E9%97%AE%E9%A2%98)
@@ -13,10 +17,6 @@
 [修改文件汇总(push)](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BF%AE%E6%94%B9%E6%96%87%E4%BB%B6%E6%B1%87%E6%80%BB)
 
 [编译运行问题汇总](https://github.com/Agzs/geth-pbft-study/wiki/%E7%BC%96%E8%AF%91%E8%BF%90%E8%A1%8C%E9%97%AE%E9%A2%98%E6%B1%87%E6%80%BB)
-
-[搭建编译环境](https://github.com/Agzs/geth-pbft-study/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
-
-[解析addPeer操作](https://github.com/Agzs/geth-pbft-study/wiki/addPeer%E6%93%8D%E4%BD%9C%E8%A7%A3%E6%9E%90)
 
 ## 测试
 
