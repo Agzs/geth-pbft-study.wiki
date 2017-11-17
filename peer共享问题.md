@@ -111,8 +111,8 @@ func (api *PrivateAdminAPI) OutCallAddPeer(url *string) {
 ================下方待整理=================
 
 ### eth/handler.go
-
-在handleMsg()函数中，添加AddPeerMsg相应分支
+#### AddPeerMsg分支
+在handleMsg()函数中，添加AddPeerMsg相应分支，该分支用于读取p2p广播的AddPeerMsg标识的消息，RomovePeerMsg类似，如下：
 ```go
           case msg.Code == AddPeerMsg:
 		log.Info("handleMsg() ---AddPeerMsg-----------") //=>test. --Agzs
@@ -127,7 +127,9 @@ func (api *PrivateAdminAPI) OutCallAddPeer(url *string) {
 		log.Info("handleMsg will call AddPeers") //=>test.--Agzs
 		node.GetPrivateAdminAPI().OutCallAddPeer(requestAddPeerMsg)
 ```
-
+该分支下，先进行消息的读取，然后标记该消息以确保不会再次向该peer广播该消息，最后交由`api.go`中的`OutCallAddPeer()`函数处理
+#### processPeerMsg()
+该函数通过读取api.go中定义的`AddPeerComm`中的消息，触发广播消息，`RemovePeerComm`等同。
 ```go
 func (self *ProtocolManager) processPeersMsg() {
 	/// Get message from commChan, which is sent by PBFT consensus algorithm.
@@ -142,7 +144,7 @@ func (self *ProtocolManager) processPeersMsg() {
 	}
 }
 ```
-
+该函数在`protocolManager`的`Start()`方法中进行调用，类似于`processConsensusMsg()`的调用
 ```go
 func (pm *ProtocolManager) Start() {
 	...
@@ -155,7 +157,7 @@ func (pm *ProtocolManager) Start() {
 	...
 }
 ```
-
+广播函数如下，主要用于将新的`enode`进行广播，类似于`pbftMessage`的广播
 ```go
 // BroadcastAddPeers will propagate a addPeerMsg to all peers which are not known to
 // already have the given addPeerMsg.
@@ -175,9 +177,7 @@ func (pm *ProtocolManager) BroadcastAddPeers(addPeerMsg *string) {
 
 	log.Trace("Broadcast addPeersMsg", "hash", hash, "recipients", len(pm.peers.peers)) //=> peers ->  pm.peers.peers --Agzs
 }
-```
 
-```go
 // BroadcastRemovePeers will propagate a removePeerMsg to all peers which are not known to
 // already have the given removePeerMsg.
 //=>--Agzs 11.15
@@ -199,13 +199,13 @@ func (pm *ProtocolManager) BroadcastRemovePeers(removePeerMsg *string) {
 ```
 
 ### eth/peer.go
-
+在peer.go中的peer结构体中添加下列两个属性，用于标记该peer是否已接收过`AddPeerMsg`和`RemovePeerMsg`，确保不会重复发送消息
 ```go
 //=> add knownXXXPeerMsg to add or remove peer --Agzs 11.15
 	knownAddPeerMsg    *set.Set // Set of addPeerMsg hashes known to be known by this peer
 	knownRemovePeerMsg *set.Set // Set of removePeerMsg hashes known to be known by this peer
 ```
-
+此外，针对上述两个属性，实现上述功能，需要添加下列函数：
 ```go
 //=> add MarkAddPeerMsg() for knownAddPeerMsg --Agzs 11.15
 // MarkAddPeerMsg marks a addPeerMsg as known for the peer, ensuring that the addPeerMsg will
@@ -217,8 +217,7 @@ func (p *peer) MarkAddPeerMsg(hash common.Hash) {
 	}
 	p.knownAddPeerMsg.Add(hash)
 }
-```
-```go
+
 //=> add for KnownAddPeerMsg. --Agzs
 // PeersWithoutAddPeerMsg retrieves a list of peers that do not have a given addPeerMsg
 // in their set of known hashes.
@@ -235,17 +234,13 @@ func (ps *peerSet) PeersWithoutAddPeerMsg(hash common.Hash) []*peer {
 	return list
 }
 ```
-
+另外，自定义p2p中的Send函数，发送`AddPeerMsg`标识的消息
 ```go
 func (p *peer) SendAddPeerMsg(addPeerMsg *string) error {
 	log.Info("peer.SendAddPeerMsg() start", "url", *addPeerMsg) //=>test. --Agzs
 	p.knownAddPeerMsg.Add(types.Hash(addPeerMsg))
-	err := p2p.Send(p.rw, AddPeerMsg, addPeerMsg)
-	if err != nil {
-		return err
-	}
-	return nil
-
+	
+        return p2p.Send(p.rw, AddPeerMsg, addPeerMsg)
 }
 ```
 
@@ -261,6 +256,9 @@ RemovePeerMsg = 0x18 //=>for removePeer --Agzs 11.15
 
 ```
 ### ethereum/go-ethereum/p2p/server.go
+注：该过程属于补充，并未在项目中涉及，在此坐下标记，以防后期使用
+
+定义全局变量`IsSelfNode`，用于保存当前运行结点自身的enode
 ```go
 //=> for self enode. --Agzs 11.16
 var IsSelfNode *string
