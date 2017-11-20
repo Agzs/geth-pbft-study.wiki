@@ -260,23 +260,43 @@ RemovePeerMsg = 0x18 //=>for removePeer --Agzs 11.15
 
 ```
 ### ethereum/go-ethereum/p2p/server.go
-注：该过程属于补充，并未在项目中涉及，在此坐下标记，以防后期使用
+注：该过程属于补充，并未在项目中涉及，在此做下标记，以防后期使用
 
 定义全局变量`IsSelfNode`，用于保存当前运行结点自身的enode
 ```go
-//=> for self enode. --Agzs 11.16
-var IsSelfNode *string
+//=> for self enode. --Agzs 11.20
+var IsSelfNode *string = nil
+
+func localAddr() string {
+	conn, err := net.Dial("udp", "google.com:80")
+	if err != nil {
+		log.Warn(err.Error())
+		return ""
+	}
+	defer conn.Close()
+	return conn.LocalAddr().String()
+}
 
 // listenLoop runs in its own goroutine and accepts
 // inbound connections.
 func (srv *Server) listenLoop() {
 	defer srv.loopWG.Done()
 	//=>log.Info("RLPx listener up", "self", srv.makeSelf(srv.listener, srv.ntab))
-	//================> --Agzs 11.16
-	node := srv.makeSelf(srv.listener, srv.ntab)
-	str := node.String()
-	IsSelfNode = &str
-	log.Info("RLPx listener up", "self", node)
+	//================> --Agzs 11.20
+	if IsSelfNode == nil {
+		node := srv.makeSelf(srv.listener, srv.ntab)
+		Host := localAddr() // Host = ip:prot
+		host, _, err := net.SplitHostPort(Host) // host = ip, type "string"
+		if err != nil {
+			log.Warn("invalid host: %v", err)
+		}
+		node.IP = net.ParseIP(host)
+		str := node.String()
+		IsSelfNode = &str
+		log.Info("RLPx listener up", "self", node)
+	} else {
+		log.Info("RLPx listener up", "self", srv.makeSelf(srv.listener, srv.ntab))
+	}
 	//================> --Agzs
         ...
 }
