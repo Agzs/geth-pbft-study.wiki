@@ -9,7 +9,7 @@
 
 如此循环往复，所有相连接的peer共享和自己相连接的enode表，最终全网中的各个节点都保存了同一份enode表，有点类似于路由表的广播。
 
-但是，需要注意的是，节点的添加只能是已在p2p网络中的节点，执行admin.addPeer()操作，添加新节点的enode！！！
+但是，需要注意的是，节点的添加只能是已在p2p网络中的节点，执行admin.addPeer()操作，添加新节点的enode！！！**目前暂时通过primary node节点添加，尚未考虑viewchange发生之后的添加，后期可能会将自身的enode放到表中，然后广播**
 
 **注：本次修改直接实现了addPeer和removePeer操作，下面仅以addPeer为例进行说明，removePeer与其类似。**
 
