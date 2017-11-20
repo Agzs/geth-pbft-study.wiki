@@ -8,7 +8,9 @@
 
 [11.12_15 配置文件问题](https://github.com/Agzs/geth-pbft-study/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
 
-[11.15_now peer共享连接问题](https://github.com/Agzs/geth-pbft-study/wiki/peer%E5%85%B1%E4%BA%AB%E9%97%AE%E9%A2%98)
+[11.15_20 peer共享连接问题](https://github.com/Agzs/geth-pbft-study/wiki/peer%E5%85%B1%E4%BA%AB%E9%97%AE%E9%A2%98)
+
+[11.20_now pbft的API问题](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E7%9A%84API%E9%97%AE%E9%A2%98)
 
 ## 汇总
 
