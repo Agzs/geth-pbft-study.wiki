@@ -1,15 +1,19 @@
 ### 11.16 push
 本次`push`主要解决了`peer`共享问题，即在主节点中运行`admin.addPeer()`命令连接其他VP时，主节点将会向其他VP广播自身保存的`enode`列表，其他VP会自动执行`addPeer`指令进行连接。举个例子，假设系统共有4个`signer`，其中`signer1`为主节点，`signer2、3、4`为VP，连接网络时，只需在`signer1`的`console`界面中分别对其他三个`signer`的`enode`执行`admin.addPeer()`，其他三个`signer`会对另外两个`signer`的`enode`自动执行`addPeer()`操作，这样各个`signer`之间两两相连。
 
+或者，连接网络时，只需在`signer1`的`console`界面中执行`signer2`的`enode`执行`admin.addPeer()`，在`signer2`的`console`界面中执行`signer3`的`enode`执行`admin.addPeer()`，在`signer3`的`console`界面中执行`signer4`的`enode`执行`admin.addPeer()`，依然可以实现各个`signer`之间两两相连。
+
+**需要注意的是，节点的添加只能是已在p2p网络中的节点，执行admin.addPeer()操作，添加新节点的enode！！！**
+
 大体思路：
 
 使用全局变量数组，保存所有与当前peer相连接的enode信息，当前peer每成功执行一次`AddPeer()`操作，就将新执行的enode消息添加到enode表中，然后触发p2p的广播函数，向其他相连接的peer广播自己新处理的enode;
 
 其他节点收到消息后，解析出新的enode信息，然后执行`AddPeer()`操作，此时又会将新执行的enode消息添加到自己的enode表中，然后触发p2p的广播函数，向其他相连接的peer广播自己新处理的enode
 
-如此循环往复，所有相连接的peer共享和自己相连接的enode表，最终全网中的各个节点都保存了同一份enode表，有点类似于路由表的广播。
+如此循环往复，所有相连接的peer共享和自己相连接的新的enode，最终全网中的各个节点都互相连接，有点类似于路由表的广播，但最终各个节点保存的enode表不同，enode的数目呈递减趋势，即越早加入网络的节点保存的enode个数越多。
 
-但是，需要注意的是，节点的添加只能是已在p2p网络中的节点，执行admin.addPeer()操作，添加新节点的enode！！！**目前暂时通过primary node节点添加，尚未考虑viewchange发生之后的添加，后期可能会将自身的enode放到表中，然后广播**
+但是，需要注意的是，节点的添加只能是已在p2p网络中的节点，执行admin.addPeer()操作，添加新节点的enode！！！
 
 **注：本次修改直接实现了addPeer和removePeer操作，下面仅以addPeer为例进行说明，removePeer与其类似。**
 
