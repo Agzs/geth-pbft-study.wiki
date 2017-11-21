@@ -10,7 +10,9 @@
 
 [11.15_20 peer共享连接问题](https://github.com/Agzs/geth-pbft-study/wiki/peer%E5%85%B1%E4%BA%AB%E9%97%AE%E9%A2%98)
 
-[11.20_now pbft的API问题](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E7%9A%84API%E9%97%AE%E9%A2%98)
+[11.20_21 pbft的API问题](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E7%9A%84API%E9%97%AE%E9%A2%98)
+
+[11.21_now pbft头片选举新的signer](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E6%8A%95%E7%A5%A8%E9%80%89%E4%B8%BE%E6%96%B0%E7%9A%84%E6%8E%88%E6%9D%83%E8%8A%82%E7%82%B9(signer))
 
 ## 汇总
 
