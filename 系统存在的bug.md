@@ -4,11 +4,11 @@
 ### 1、peer连通问题
 两两互联，才能广播消息彼此消息，新加入的signer需要和其他所有signer互联，会不会太麻烦？在signer间共享各自连接的peer？
 
-待完成。。
+已实现
 
 初步设想：peer间定期广播自己保存的peer，类似同步区块的过程。
 
-后期实现过程中，参考pbftMessage的传递读取过程，编写了peerMsg的相关代码，但是peerMsg可以正常发送；读取的时候，可以读取peer的个数，但是无法读取出具体的peer值，由于peer结构体的定义中包含过多的interface成员变量，导致无法正确解码，这一错误和之前pbftMessage中的payload问题相似。目前正在研究p2p中的AddPeer()。
+后期实现过程中，参考pbftMessage的传递读取过程，编写了peerMsg的相关代码，但是peerMsg可以正常发送；读取的时候，可以读取peer的个数，但是无法读取出具体的peer值，由于peer结构体的定义中包含过多的interface成员变量，导致无法正确解码，这一错误和之前pbftMessage中的payload问题相似。
 
 ### 2、pbftID问题
 ~不管什么用户，即使没有指定，也会默认为0？ 做两套系统？普通用户版的不存在seal和processEvent中的PBFT操作？~
@@ -40,7 +40,9 @@ VP个数不同，共识成功的时间不同，控制VP个数，3 < n < X ?
 但是，一旦用户随意更改.json文件后，通过该文件生成的创世区块和VP生成的创世区块不同，虽然可以加入到同一个网络，但是由于创世区块不同，该用户无法import新区块，也无法让自己成为新的signer.
 
 ### 10、通过propose添加新的signer
-仿照clique的API，编写pbft的API，但是测试时，始终提示pbft未定义，而clique却可以，目前待解决。。。
+~仿照clique的API，编写pbft的API，但是测试时，始终提示pbft未定义，而clique却可以，~ 
+
+API问题已解决，目前投票选举新的signer待解决。。。
 
 ### 11、signer宕机情况测试
 模拟主节点退出，其他signer正常运行时的情况。
