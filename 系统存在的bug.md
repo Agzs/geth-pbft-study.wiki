@@ -42,7 +42,7 @@ VP个数不同，共识成功的时间不同，控制VP个数，3 < n < X ?
 ### 10、通过propose添加新的signer
 ~仿照clique的API，编写pbft的API，但是测试时，始终提示pbft未定义，而clique却可以，~ 
 
-API问题已解决，目前投票选举新的signer待解决。。。
+API问题已解决，目前投票选举新的signer采用主节点一票通过的方式，已解决
 
 ### 11、signer宕机情况测试
 模拟主节点退出，其他signer正常运行时的情况。
