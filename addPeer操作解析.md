@@ -121,4 +121,4 @@ func (srv *Server) SetupConn(fd net.Conn, flags connFlag, dialDest *discover.Nod
 	// If the checks completed successfully, runPeer has now been launched by run.
 }
 ```
-
+相关链接:[peer to peer](https://github.com/ethereum/go-ethereum/wiki/Connecting-to-the-network)
