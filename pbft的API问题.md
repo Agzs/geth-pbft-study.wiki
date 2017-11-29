@@ -84,3 +84,5 @@ parseFloat parseInt pbft personal propertyIsEnumerable
   propose: function()
 }
 ```
+
+相关链接：[Management-APIs](https://github.com/ethereum/go-ethereum/wiki/Management-APIs)
