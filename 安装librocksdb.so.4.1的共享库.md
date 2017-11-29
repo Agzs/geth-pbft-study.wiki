@@ -16,7 +16,7 @@ make shared_lib
 cp librocksdb.so /usr/local/lib
 cp librocksdb.so.4 /usr/local/lib
 cp librocksdb.so.4.1 /usr/local/lib
-cp librocksdb.so4.1.0 /usr/local/lib
+cp librocksdb.so.4.1.0 /usr/local/lib
 ```
 
 ### 4、配置新共享库目录
