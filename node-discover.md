@@ -1,5 +1,5 @@
 ### node discover
-接上次[addPeer操作解析](https://github.com/Agzs/geth-pbft-study/wiki/addPeer%E6%93%8D%E4%BD%9C%E8%A7%A3%E6%9E%90)
+本文在[addPeer操作解析](https://github.com/Agzs/geth-pbft-study/wiki/addPeer%E6%93%8D%E4%BD%9C%E8%A7%A3%E6%9E%90)的基础上进行分析说明
 ```go
 server.run() >> for, scheduleTasks() >> startTasks() >> go, t.Do(srv); >> dialTask.resolve(srv) >> srv.ntab.Resolve(t.dest.ID) >> Lookup(targetID) >> lookup(targetID, true)
 ```
