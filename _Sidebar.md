@@ -8,6 +8,8 @@
 
 [node discover](https://github.com/Agzs/geth-pbft-study/wiki/node-discover)
 
+[bootnode](https://github.com/Agzs/geth-pbft-study/wiki/bootnode)
+
 [配置文件问题](https://github.com/Agzs/geth-pbft-study/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
 
 [peer共享连接问题](https://github.com/Agzs/geth-pbft-study/wiki/peer%E5%85%B1%E4%BA%AB%E9%97%AE%E9%A2%98)
