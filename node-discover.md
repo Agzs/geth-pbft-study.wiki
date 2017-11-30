@@ -311,5 +311,19 @@ func (req *ping) handle(t *udp, from *net.UDPAddr, fromID NodeID, mac []byte) er
 
 该协议中共有四种类型的消息：ping、pong、findnode、neighbors，对应的标识分别为pingPacket、pongPacket、findnodePacket、neighborsPacket
 
-通过findnode()函数探索给定target，并向其发送findnode消息；对方收到该消息后，
+当前node调用findnode()函数，通过给定target搜索该目标附近的node，并向其发送findnode消息；
 
+对方收到findNode消息后，通过处理，以neighbors消息进行响应；
+
+当前node收到neighbors消息，会处理其包含的nodes，并对这些nodes发送ping消息；
+
+其他nodes会以pong消息进行响应.
+
+
+### 其他相关资料
+
+[RLPx Node Discovery Protocol](https://github.com/ethereum/go-ethereum/wiki/RLPx-----Node-Discovery-Protocol)
+
+[以太坊P2P模块节点发现算法剖析](http://blog.csdn.net/weixin_40401264/article/details/78097842)
+
+[Rlpx](https://github.com/ethereum/devp2p/blob/master/rlpx.md)
