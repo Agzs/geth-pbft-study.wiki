@@ -99,4 +99,15 @@ geth() >> startNode() >> StartNode() >> node.Start() >> server.Start() >> server
 ===============================================================
 ### 实际操作
 
-在终端1中运行
+在终端1中运行 $ bootnode
+提示：Fatal: Use -nodekey or -nodekeyhex to specify a private key
+
+### 相关链接
+
+[Connecting to the network](https://github.com/ethereum/go-ethereum/wiki/Connecting-to-the-network)
+
+[Setting up private network or local cluster](https://github.com/ethereum/go-ethereum/wiki/Setting-up-private-network-or-local-cluster)
+
+[Private network](https://github.com/ethereum/go-ethereum/wiki/Private-network)
+
+[bootnodes.go](https://github.com/ethereum/go-ethereum/blob/master/params/bootnodes.go)
