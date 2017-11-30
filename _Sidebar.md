@@ -6,13 +6,15 @@
 
 [解析addPeer操作](https://github.com/Agzs/geth-pbft-study/wiki/addPeer%E6%93%8D%E4%BD%9C%E8%A7%A3%E6%9E%90)
 
-[11.12_15 配置文件问题](https://github.com/Agzs/geth-pbft-study/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
+[node discover](https://github.com/Agzs/geth-pbft-study/wiki/node-discover)
 
-[11.15_20 peer共享连接问题](https://github.com/Agzs/geth-pbft-study/wiki/peer%E5%85%B1%E4%BA%AB%E9%97%AE%E9%A2%98)
+[配置文件问题](https://github.com/Agzs/geth-pbft-study/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
 
-[11.20_21 pbft的API问题](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E7%9A%84API%E9%97%AE%E9%A2%98)
+[peer共享连接问题](https://github.com/Agzs/geth-pbft-study/wiki/peer%E5%85%B1%E4%BA%AB%E9%97%AE%E9%A2%98)
 
-[11.21_22 pbft投票选举新的signer](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E6%8A%95%E7%A5%A8%E9%80%89%E4%B8%BE%E6%96%B0%E7%9A%84%E6%8E%88%E6%9D%83%E8%8A%82%E7%82%B9(signer))
+[pbft的API问题](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E7%9A%84API%E9%97%AE%E9%A2%98)
+
+[pbft投票选举新的signer](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E6%8A%95%E7%A5%A8%E9%80%89%E4%B8%BE%E6%96%B0%E7%9A%84%E6%8E%88%E6%9D%83%E8%8A%82%E7%82%B9(signer))
 
 ## 汇总
 
