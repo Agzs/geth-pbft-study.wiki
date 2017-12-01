@@ -1,4 +1,28 @@
-由于git lfs有带宽限制，所以改用ftp
+由于git lfs有带宽限制，邮件提示
+```
+Git LFS has been disabled on your personal account Agzs because you’ve exceeded your data plan by at least 150%. Please purchase additional data packs to cover your bandwidth and storage usage:
+
+  https://github.com/account/billing/data/upgrade
+
+Current usage as of 24 Nov 2017 10:41AM UTC:
+
+  Bandwidth: 1.54 GB / 1 GB (154%)
+  Storage: 0.8 GB / 1 GB (80%)
+```
+运行git lfs，提示
+```bash
+ethtest@aguan-VirtualBox:~$ git lfs clone https://github.com/Agzs/gopath.git
+Cloning into 'gopath'...
+remote: Counting objects: 10, done.
+remote: Compressing objects: 100% (9/9), done.
+remote: Total 10 (delta 0), reused 10 (delta 0), pack-reused 0
+Unpacking objects: 100% (10/10), done.
+Checking connectivity... done.
+Git LFS: (0 of 1 files) 0 B / 258.96 MB                                                                             
+batch response: This repository is over its data quota. Purchase more data packs to restore access.
+error: failed to fetch some objects from 'https://github.com/Agzs/gopath.git/info/lfs'
+```
+所以选择使用ftp进行文件传输
 
 ### 搭建FTP服务器
 * 1.安装vsftpd软件包
