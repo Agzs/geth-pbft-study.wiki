@@ -57,6 +57,58 @@ vim /etc/pam.d/vsftpd
 注释掉`#auth  required pam_shells.so`
 
 ### 客户端登录
-
+命令行执行ftp IP地址登录，如下：
+```bash
+******************************************************************************** 19:22:39
+ethtest@aguan-VirtualBox:~$ ftp XXX.XX.XXX.XX
+Connected to XXX.XX.XXX.XX.
+220 (vsFTPd 3.0.3)
+Name (XXX.XX.XXX.XX:ethtest): agzs
+331 Please specify the password.
+Password:
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp> ls
+500 Illegal PORT command.
+ftp: bind: Address already in use
+```
+发现提示错误，[错误原因](http://blog.sina.com.cn/s/blog_5cdb72780100jwjt.html)，可更改模式解决，如下：
+```bash
+ftp> passive mode
+Passive mode on.
+ftp> ls
+227 Entering Passive Mode (XXX,XX,XXX,XX,XX,XX)
+150 Here comes the directory listing.
+dr-xr-xr-x    2 1000     1000         4096 Dec 01 20:19 download
+drwxr-xr-x    2 1000     1000         4096 Dec 01 20:17 upload
+226 Directory send OK.
+```
+使用`lcd`设置本地目录，用于不保存ftp下载的文件，如下：
+```bash
+ftp> lcd /home/ethtest/testftp/
+Local directory now /home/ethtest/testftp
+```
+打开到文件的存放目录，使用`get XXX`下载文件，如下：
+```bash
+ftp> cd download
+250 Directory successfully changed.
+ftp> ls
+227 Entering Passive Mode (XXX,XX,XXX,XX,XX,XX)
+150 Here comes the directory listing.
+-rw-r--r--    1 0        0        271541359 Dec 01 20:19 gopath.zip
+226 Directory send OK.
+ftp> get gopath.zip
+local: gopath.zip remote: gopath.zip
+227 Entering Passive Mode (XXX,XX,XXX,XX,XX,XX)
+150 Opening BINARY mode data connection for gopath.zip (271541359 bytes).
+226 Transfer complete.
+271541359 bytes received in 22.89 secs (11.3152 MB/s)
+```
+退出ftp
+```bash
+ftp> exit
+221 Goodbye.
+```
 
 [参考](https://www.cnblogs.com/dupengcheng/p/6790143.html)
