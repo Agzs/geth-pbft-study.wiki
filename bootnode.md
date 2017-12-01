@@ -182,7 +182,7 @@ at block: 0 (Thu, 02 Nov 2017 18:29:23 CST)
 > INFO [11-30|23:10:33] pm.handle(peer)-----------add peer done------------- 
 INFO [11-30|23:32:10] pm.handle(peer)-----------add peer done------------- 
 ```
-从上述实验结果来看，在同一networkid，并且指定同一个bootnode（在线）的情形下，假设geth-client启动时的时间为0，经过76s后node1和node2建立连接，经过131s后node1和node3建立连接，经过23m52s后node2和node3建立连接，三者之间最终实现两两互联。
+从上述实验结果来看，在同一`networkid`，并且指定同一个`bootnode`（在线）的情形下，假设`geth-client`启动时的时间为`0`，经过`76s`后`node1`和`node2`建立连接，经过`2m11s`后`node1`和`node3`建立连接，经过`23m52s`后`node2`和`node3`建立连接，三者之间最终实现两两互联。
 
 ### 相关链接
 
