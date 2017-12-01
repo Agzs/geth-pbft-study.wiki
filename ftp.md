@@ -86,8 +86,8 @@ drwxr-xr-x    2 1000     1000         4096 Dec 01 20:17 upload
 ```
 使用`lcd`设置本地目录，用于不保存ftp下载的文件，如下：
 ```bash
-ftp> lcd /home/ethtest/testftp/
-Local directory now /home/ethtest/testftp
+ftp> lcd /home/XXX/testftp/
+Local directory now /home/XXX/testftp
 ```
 打开到文件的存放目录，使用`get XXX`下载文件，如下：
 ```bash
