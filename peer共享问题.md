@@ -112,8 +112,6 @@ func (api *PrivateAdminAPI) OutCallAddPeer(url *string) {
 ```
 该函数是对外开放的，主要用于在`eth/handler.go`中的`handleMsg()`函数中使用，当收到`AddPeerMsg`标识的消息时，解析出新peer的url，然后对新的url执行`OutCallAddPeer()`操作，进一步调用`AddPeer()`操作，进行节点连接。
 
-================下方待整理=================
-
 ### eth/handler.go
 #### AddPeerMsg分支
 在handleMsg()函数中，添加AddPeerMsg相应分支，该分支用于读取p2p广播的AddPeerMsg标识的消息，RomovePeerMsg类似，如下：
