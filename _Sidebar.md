@@ -26,7 +26,7 @@
 
 [修改文件汇总(push 时间角度)](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BF%AE%E6%94%B9%E6%96%87%E4%BB%B6%E6%B1%87%E6%80%BB)
 
-[修改文件说明(文件角度)](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BF%AE%E6%94%B9%E7%9A%84%E6%96%87%E4%BB%B6%E8%AF%B4%E6%98%8E(%E6%8C%89%E6%96%87%E4%BB%B6%E9%A1%BA%E5%BA%8F%EF%BC%89)
+[修改文件说明(文件角度)](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BF%AE%E6%94%B9%E7%9A%84%E6%96%87%E4%BB%B6%E8%AF%B4%E6%98%8E(%E6%8C%89%E6%96%87%E4%BB%B6%E9%A1%BA%E5%BA%8F))
 
 [编译运行问题汇总](https://github.com/Agzs/geth-pbft-study/wiki/%E7%BC%96%E8%AF%91%E8%BF%90%E8%A1%8C%E9%97%AE%E9%A2%98%E6%B1%87%E6%80%BB)
 
