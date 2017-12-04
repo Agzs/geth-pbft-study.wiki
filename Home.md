@@ -22,4 +22,4 @@ Test example:
 
 [geth-client-exe](https://github.com/Agzs/geth-client-exe)
 
-[gopath配置](https://github.com/Agzs/gopath)
+[gopath配置](https://github.com/Agzs/geth-pbft-study/wiki/ftp%E4%BC%A0%E8%BE%93gopath)
