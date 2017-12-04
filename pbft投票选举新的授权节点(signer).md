@@ -129,6 +129,15 @@ func (s *Snapshot) cast(address common.Address, authorize bool) bool {
 
 其他节点也可以进行`pbft.propose()`操作，也可以存储到`header.coinbase`，但是由于无法进行挖矿，所以无法将`header`保存到`block`中。但是当发生`viewchange`时，该节点将会获得挖矿机会，由于`proposals`提案一直保存，所以此时会将投票信息中的授权节点的地址保存到`header.coinbase`中，然后执行后续操作，由于`viewchange`发生的不确定性，所以采用主节点进行投票授权。
 
+在snapshot.go中的apply()函数中，修改代码：
+```go
+    // If the vote passed, update the list of signers
+    //=> if tally := snap.Tally[header.Coinbase]; tally.Votes > len(snap.Signers)/2 {
+    if tally, ok := snap.Tally[header.Coinbase]; ok {
+        ...
+     }
+```
+
 可能存在问题：
 
 1、主节点权限过高
