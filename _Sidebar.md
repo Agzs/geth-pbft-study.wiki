@@ -24,6 +24,8 @@
 
 [12.12 层次式连接push汇总](https://github.com/Agzs/geth-pbft-study/wiki/%E5%B1%82%E6%AC%A1%E5%BC%8F%E8%BF%9E%E6%8E%A5push%E6%B1%87%E6%80%BB)
 
+[12.14 普通节点问题push汇总](https://github.com/Agzs/geth-pbft-study/wiki/12.14-%E6%99%AE%E9%80%9A%E8%8A%82%E7%82%B9%E9%97%AE%E9%A2%98push%E6%B1%87%E6%80%BB)
+
 ## 汇总
 
 [数据结构功能汇总](https://github.com/Agzs/geth-pbft-study/wiki/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%8A%9F%E8%83%BD%E6%B1%87%E6%80%BB)
