@@ -79,6 +79,19 @@ var CurrentLevelOrdinaryPeerStr string = "Current Level Ordinary Peer, brother"
 
 2）在`setupConn()`函数中，修改`protocol handshake`过程中用到的`ourhandshake`，为其添加`NodeFlag`成员，并根据参数设置相应的标识，用于将当前peer所扮演的标识传递给对方；同时通过`handshake`操作设置己方的`NodeFlag`，解决双方`peer`标识问题
 
+3) 添加`IsSelfNode`全局变量，用于获取自身的`enode`，该过程需要获取本地的IP地址，IP地址通过访问`google.com`的反馈获得，如下：
+```go
+func localAddr() string {
+	conn, err := net.Dial("udp", "google.com:80")
+	if err != nil {
+		log.Warn(err.Error())
+		return ""
+	}
+	defer conn.Close()
+	return conn.LocalAddr().String()
+}
+```
+
 ### 8. p2p/discover/node.go
 
 为`Node`添加`Flag`成员，用于保存`admin.addPeer("signer_enode", X)"中的标识”X“，并在`NewNode()`函数中为其初始化为`0`，注意，此处的0不能用`p2p.CurrentLevelPeer`替代，否则会导致循环导包问题，后期如果修改`p2p.CurrentLevelPeer`标识的话，切记此处须修改
