@@ -1,5 +1,3 @@
-未完。。。
-
 在server运行之前，需要进行配置，配置流程如下：
 ```go
 geth(ctx) >> makeFullNode(ctx) >> makeConfigNode(ctx) >> utils.SetNodeConfig(ctx, &cfg.Node) >> SetP2PConfig(ctx, &cfg.Node.P2P)
