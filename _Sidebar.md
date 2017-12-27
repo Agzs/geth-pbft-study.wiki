@@ -6,7 +6,7 @@
 
 [node discover](https://github.com/Agzs/geth-pbft-study/wiki/node-discover)
 
-[bootnode](https://github.com/Agzs/geth-pbft-study/wiki/bootnode%E8%A7%A3%E6%9E%90%E5%8F%8A%E6%93%8D%E4%BD%9C)
+[bootnode解析及其操作](https://github.com/Agzs/geth-pbft-study/wiki/bootnode%E8%A7%A3%E6%9E%90%E5%8F%8A%E6%93%8D%E4%BD%9C)
 
 ## geth pbft开发
 
