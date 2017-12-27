@@ -4,7 +4,7 @@
 
 [解析addPeer操作](https://github.com/Agzs/geth-pbft-study/wiki/addPeer%E6%93%8D%E4%BD%9C%E8%A7%A3%E6%9E%90)
 
-[node discover](https://github.com/Agzs/geth-pbft-study/wiki/node-discover)
+[node discover解析](https://github.com/Agzs/geth-pbft-study/wiki/node-discover)
 
 [bootnode解析及其操作](https://github.com/Agzs/geth-pbft-study/wiki/bootnode%E8%A7%A3%E6%9E%90%E5%8F%8A%E6%93%8D%E4%BD%9C)
 
