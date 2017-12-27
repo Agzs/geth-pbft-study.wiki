@@ -6,6 +6,8 @@
 
 [node discover](https://github.com/Agzs/geth-pbft-study/wiki/node-discover)
 
+[bootnode](https://github.com/Agzs/geth-pbft-study/wiki/bootnode%E8%A7%A3%E6%9E%90%E5%8F%8A%E6%93%8D%E4%BD%9C)
+
 ## geth pbft开发
 
 [搭建编译环境](https://github.com/Agzs/geth-pbft-study/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
@@ -17,8 +19,6 @@
 [pbft的API问题](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E7%9A%84API%E9%97%AE%E9%A2%98)
 
 [pbft投票选举新的signer](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E6%8A%95%E7%A5%A8%E9%80%89%E4%B8%BE%E6%96%B0%E7%9A%84%E6%8E%88%E6%9D%83%E8%8A%82%E7%82%B9(signer))
-
-[bootnode](https://github.com/Agzs/geth-pbft-study/wiki/bootnode)
 
 [层次式连接](https://github.com/Agzs/geth-pbft-study/wiki/%E5%B1%82%E6%AC%A1%E5%BC%8F%E8%BF%9E%E6%8E%A5)
 
