@@ -1,6 +1,6 @@
 在执行`personal.unlockAccount("0x....")`后，解锁账户
 
-然后执行`eth.sendTransaction({from:"0x..",to:"0x..",value:"...",data:"0x..."})`就创建了一笔交易，具体交易是怎么广播出去？怎么共识的？账户是怎么实现资金流转的？
+然后执行`eth.sendTransaction({from:"0x..",to:"0x..",value:"...",data:"0x..."})`就创建了一笔交易，具体交易是怎么广播出去？怎么传递的？账户是怎么实现资金流转的？
 
 下面从源代码入手解析这一流程：
 
@@ -195,4 +195,4 @@ func (self *Miner) Start(coinbase common.Address)
 self.worker.commitNewWork()
 ```
 
-纯函数先后调用关系，请看[交易纯函数调用]()
+纯函数先后调用关系，请看[交易纯函数调用](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BA%A4%E6%98%93%E7%BA%AF%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E5%85%B3%E7%B3%BB)
