@@ -12,6 +12,8 @@
 
 ## geth pbft开发
 
+[项目小记](https://github.com/Agzs/geth-pbft-study/wiki/%E9%A1%B9%E7%9B%AE%E5%B0%8F%E8%AE%B0)
+
 [搭建编译环境](https://github.com/Agzs/geth-pbft-study/wiki/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
 
 [配置文件问题](https://github.com/Agzs/geth-pbft-study/wiki/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%97%AE%E9%A2%98)
