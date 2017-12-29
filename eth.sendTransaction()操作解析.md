@@ -136,7 +136,7 @@ func (p *StateProcessor) Process(block *types.Block, statedb *state.StateDB, cfg
       ↓↓↓
 ApplyTransaction(p.config, p.bc, nil, gp, statedb, header, tx, totalUsedGas, cfg)
 ```
-#### 4.2、`commitTransactions()`切入，同时在3中`Chan()`方法的第二种调用中就包含该方法的调用
+#### 4.2、`commitTransactions()`切入
 ```go
 func (env *Work) commitTransactions(mux *event.TypeMux, txs *types.TransactionsByPriceAndNonce, bc *core.BlockChain, coinbase common.Address)
       ↓↓↓
@@ -144,7 +144,7 @@ env.commitTransaction(tx, bc, coinbase, gp)
       ↓↓↓
 ApplyTransaction(env.config, bc, &coinbase, gp, env.state, env.header, tx, env.header.GasUsed, vm.Config{})
 ```
-而`commitTransactions()`在以下几处中被调用
+而`commitTransactions()`在以下几处中被调用，同时在3中`Chan()`方法的第二种调用中就包含该方法的调用
 ##### 4.2.1、`fullNode`切入
 ```go
 fullNode, err := eth.New(ctx, cfg)
