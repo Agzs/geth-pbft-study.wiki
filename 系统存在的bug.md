@@ -30,8 +30,8 @@
 ### 6、PBFT时间timeout设置
 VP个数不同，共识成功的时间不同，控制VP个数，3 < n < X ?
 
-### 7、viewchange测试（学姐负责）
-哪些情形触发？ timeout设置? 
+### 7、viewchange测试
+哪些情形触发？ timeout设置? viewchange一圈
 
 ### 8、主节点分配编号问题
 还未测试编号上限，可能会出错
@@ -50,4 +50,4 @@ API问题已解决，目前投票选举新的signer采用主节点一票通过�
 模拟主节点退出，其他signer正常运行时的情况。
 
 ### 12、共识问题
-重新测试Pow、clique、PBFT三种共识算法
+重新测试Pow、clique、PBFT三种共识算法，防止系统仅支持PBFT
