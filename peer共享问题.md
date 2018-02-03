@@ -1,4 +1,7 @@
-### 11.16 push
+### 11.16 push 
+### 2018.02.03 push `eth/handler.go`, `node/api.go` 和 `p2p/server.go`
+**removePeer操作尚存在问题**
+
 本次`push`主要解决了`peer`共享问题，即在主节点中运行`admin.addPeer()`命令连接其他VP时，主节点将会向其他VP广播自身保存的`enode`列表，其他VP会自动执行`addPeer`指令进行连接。举个例子，假设系统共有4个`signer`，其中`signer1`为主节点，`signer2、3、4`为VP，连接网络时，只需在`signer1`的`console`界面中分别对其他三个`signer`的`enode`执行`admin.addPeer()`，其他三个`signer`会对另外两个`signer`的`enode`自动执行`addPeer()`操作，这样各个`signer`之间两两相连。
 
 或者，连接网络时，只需在`signer1`的`console`界面中执行`signer2`的`enode`执行`admin.addPeer()`，在`signer2`的`console`界面中执行`signer3`的`enode`执行`admin.addPeer()`，在`signer3`的`console`界面中执行`signer4`的`enode`执行`admin.addPeer()`，依然可以实现各个`signer`之间两两相连。
