@@ -24,6 +24,8 @@
 
 [pbft投票选举新的signer](https://github.com/Agzs/geth-pbft-study/wiki/pbft%E6%8A%95%E7%A5%A8%E9%80%89%E4%B8%BE%E6%96%B0%E7%9A%84%E6%8E%88%E6%9D%83%E8%8A%82%E7%82%B9(signer))
 
+==============
+
 [层次式连接](https://github.com/Agzs/geth-pbft-study/wiki/%E5%B1%82%E6%AC%A1%E5%BC%8F%E8%BF%9E%E6%8E%A5)
 
 [层次式指定BlockchainID](https://github.com/Agzs/geth-pbft-study/wiki/%E5%B1%82%E6%AC%A1%E5%BC%8F%EF%BC%9A%E6%8C%87%E5%AE%9AblockchainID)
