@@ -10,6 +10,8 @@
 
 [eth.sendTransaction()操作解析](https://github.com/Agzs/geth-pbft-study/wiki/eth.sendTransaction()%E6%93%8D%E4%BD%9C%E8%A7%A3%E6%9E%90)
 
+[blockchain structure](https://github.com/Agzs/geth-pbft-study/wiki/Blockchain-Structure)
+
 ## geth pbft开发
 
 [项目小记](https://github.com/Agzs/geth-pbft-study/wiki/%E9%A1%B9%E7%9B%AE%E5%B0%8F%E8%AE%B0)
