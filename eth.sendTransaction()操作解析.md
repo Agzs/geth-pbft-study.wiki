@@ -94,7 +94,7 @@ func (s *TypeMuxSubscription) Chan() <-chan *TypeMuxEvent { return s.readC }
 Chan()方法在txBroadcastLoop()中被调用，进一步触发BroadcastTx(),然后将TxMsg广播出去
 
 另外，Chan()方法在worker.update()中被调用，
-在TxPreEvent分支，进一步触发"pply transaction to the pending state if we're not mining"相关操作，
+在TxPreEvent分支，进一步触发"apply transaction to the pending state if we're not mining"相关操作，
 其中包含self.current.commitTransactions(self.mux, txset, self.chain, self.coinbase)
 
 Chan()方法在EventSystem.eventLoop()中被调用,进一步触发es.broadcast(index, ev)
