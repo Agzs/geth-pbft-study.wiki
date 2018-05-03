@@ -1,5 +1,4 @@
 ## 安装librocksdb.so.4.1的共享库
-注：以下命令需在root模式下进行
 
 ### 1、clone rocksDB
 命令行运行`git clone https://github.com/facebook/rocksdb.git`
@@ -12,6 +11,7 @@ make shared_lib
 ```
 
 ### 3、拷贝/usr/local/lib目录
+注：以下命令需在root模式下进行
 ```bash
 cp librocksdb.so /usr/local/lib
 cp librocksdb.so.4 /usr/local/lib
