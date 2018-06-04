@@ -19,7 +19,7 @@ ln -fs librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4.1
 ln -fs librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4.1.0
 ```
 
-### 4、配置新共享库目录
+### 4、配置新共享库目录（若/etc/ld.so.conf.d/libc.conf存在，无需执行这一步）
 共享库文件安装到了/usr/local/lib(很多开源的共享库都会安装到该目录下)或其它"非/lib或/usr/lib"目录下, 那么在执行ldconfig命令前, 还要把新共享库目录加入到共享库配置文件/etc/ld.so.conf中, 如下:
 ```bash
 # cat /etc/ld.so.conf
