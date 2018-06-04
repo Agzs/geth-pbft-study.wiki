@@ -22,12 +22,12 @@
 ### Docker 日常使用基本命令
 
 ```bash
-$docker rm <container_id>          #删除容器
-$docker rmi <image_id>             #删除镜像
-$docker container ls               #列出运行中的容器
-$docker container ls --all         #列出所有容器
-$docker ps                         #与 docker container ls 效果一样
-$docker images -a                  #列出所有镜像
+$docker rm <container_id>          # 删除容器
+$docker rmi <image_id>             # 删除镜像
+$docker container ls               # 列出运行中的容器
+$docker container ls --all         # 列出所有容器
+$docker ps                         # 与 docker container ls 效果一样
+$docker images -a                  # 列出所有镜像
 ```
 
 ## 其他
@@ -57,8 +57,8 @@ RUN apt upgrade -y
 
   4. 保存更改后的容器到新的镜像，并上传镜像至官方的 Docker hub。
 ```bash
-$docker commit [container_id] [repository]:[tag]          #用更改后的容器创建新的镜像
-$docker login                                             #登录账户
-$docker tag [image_id] [username]/[repository]:[tag]      #为本地的 image 设置标签
-$docker push [username]/[repository]:[tag]                #发布 image 文件, 登录 hub.docker.com 可以看到已经发布的 image 文件
+$docker commit [container_id] [repository]:[tag]          # 用更改后的容器创建新的镜像
+$docker login                                             # 登录账户
+$docker tag [image_id] [username]/[repository]:[tag]      # 为本地的 image 设置标签
+$docker push [username]/[repository]:[tag]                # 发布 image 文件, 登录 hub.docker.com 可以看到已经发布的 image 文件
 ```
