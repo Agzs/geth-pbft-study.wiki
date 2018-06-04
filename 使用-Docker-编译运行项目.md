@@ -1,0 +1,49 @@
+## 简介
+
+[一篇简单介绍 Docker 的文章](http://www.ruanyifeng.com/blog/2018/02/docker-tutorial.html)
+
+我们提供 Docker 镜像作为 Windows 下的编译运行环境：把工程源代码保存在 Windows 文件夹中，下载配置了 geth-pbft 开发环境的 Docker 镜像，通过共享文件夹的方式实现在 Windows 环境中编辑源代码，在 docker 容器中编译运行项目。
+
+## Docker 安装及使用
+
+1. 在BIOS中 Enbale Virtualization：进入 BIOS 中找到 System Security，然后进入找到 Virtualization 并 Enable，保存并重启。
+
+2. 安装[Docker toolbox](https://docs.docker.com/toolbox/overview/)（win10专业版/企业版/教育版可安装[docker for windows](https://docs.docker.com/docker-for-windows/install/)，以下步骤适用于docker toolbox，使用docker for windows有些不同请自行修改）。
+
+3. 运行**docker quickstart terminal**
+
+4. 在terminal中运行`docker run -it -v /c/Users/xxx/src/:/root/go/src rkdghd/ubuntu_go:env bash`。此时便可以在 docker 容器中进行编译运行操作。 
+   - -it 是两个参数：-i 和 -t，-i 表示打开并保持 stdout，-t 表示分配一个终端（pseudo-tty）。
+   - -v指定共享文件夹的映射，参数中冒号前的路径是 windows 的文件夹路径，冒号后的路径是 docker 容器中文件系统的路径。
+   - 注意 docker toolbox 被限制只能访问C:\Users下的文件夹，源代码应放在该文件夹下。
+   - 这条命令有点长，可以考虑为它设置别名。
+
+
+### Docker 日常管理基本命令
+
+```bash
+$docker rm <container_id>          #删除容器
+$docker rmi <image_id>             #删除镜像
+$docker container ls               #列出运行中的容器
+$docker container ls --all         #列出所有容器
+$docker ps                         #与 docker container ls 效果一样
+$docker images -a                  #列出所有镜像
+```
+
+## 其他
+- geth-pbft 镜像制作步骤
+  1. 编写 Dockerfile 文件，使用 hub 中已有的 Ubuntu16.04 镜像，提前下载 golang 的安装包（Ubuntu16.04 中 golang 的版本过低所以不使用 apt 安装，进入容器后下载安装也可以，此处写进 Dockerfile 在制作镜像时会自动解压到指定位置）。
+
+  2. 使用 `docker build -t ubuntu_go . `  构建镜像， 其中 -t 设置标签。
+  
+  3. `docker run -it -v $HOME/go/:/root/go ubuntu_go:latest bash` 用刚生成的镜像运行一个容器并启用bash。
+
+  3. 之后的操作与 ubuntu 下的操作一样，用 apt 安装 nano，在 /root 中的 .bashrc 文件最后加上 golang 的环境变量，还需安装gcc, g++, make, git, zlib1g-dev, libbz2-dev, libsnappy-dev, rocksdb, rocksdb的共享库安装见[此处](https://github.com/Agzs/geth-pbft-study/wiki/%E5%AE%89%E8%A3%85librocksdb.so.4.1%E7%9A%84%E5%85%B1%E4%BA%AB%E5%BA%93)，安装完毕后exit退出容器。
+
+  4. 保存更改后的容器到新的镜像，并上传至镜像仓库。
+```bash
+$docker commit [container_id] [repository]:[tag]          #用更改后的容器创建新的镜像
+$docker login                                             #登录账户
+$docker tag [image_id] [username]/[repository]:[tag]      #为本地的image设置标签
+$docker push [username]/[repository]:[tag]                #发布image文件, 登录hub.docker.com可以看到已经发布的image文件
+```
