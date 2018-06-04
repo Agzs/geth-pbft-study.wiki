@@ -10,7 +10,7 @@ git checkout 4.1.fb
 make shared_lib
 ```
 
-### 3、拷贝/usr/local/lib目录
+### 3、生成符号链接
 注：以下命令需在root模式下进行
 ```bash
 ln -fs librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so
