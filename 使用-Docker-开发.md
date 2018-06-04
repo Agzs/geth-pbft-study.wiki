@@ -51,7 +51,7 @@ RUN apt upgrade -y
 
   2. 执行 `docker build -t ubuntu_go . `  构建镜像， 其中 -t 设置标签。
   
-  3. 执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go:latest bash` 用刚生成的镜像运行一个容器并启用bash。
+  3. 执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go:latest bash` 用刚生成的镜像运行一个容器并启用 bash。
 
   3. 与在 Ubuntu 下的操作一样，用 apt 安装 nano，在 /root 中的 .bashrc 文件最后加上 golang 的环境变量，还需安装gcc, g++, make, git, zlib1g-dev, libbz2-dev, libsnappy-dev, rocksdb, rocksdb 的共享库安装见[此处](https://github.com/Agzs/geth-pbft-study/wiki/%E5%AE%89%E8%A3%85librocksdb.so.4.1%E7%9A%84%E5%85%B1%E4%BA%AB%E5%BA%93)，安装完毕后 exit 退出容器。
 
