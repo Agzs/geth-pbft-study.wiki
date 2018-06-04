@@ -31,10 +31,3 @@ include ld.so.conf.d/*.conf
 ```bash
 # ldconfig
 ```
-
-
-### 参考
-
-[共享库错误](http://blog.chinaunix.net/uid-26212859-id-3256667.html)
-
-[XX is not a symbolic link](https://stackoverflow.com/questions/11542255/ldconfig-error-is-not-a-symbolic-link)
