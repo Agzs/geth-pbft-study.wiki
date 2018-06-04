@@ -44,7 +44,7 @@ WORKDIR /root
 # 复制当前文件夹内容到容器内目标文件夹中
 ADD ./go1.10.2.linux-amd64.tar.gz /usr/local/
 
-# 在build这个镜像时执行的操作
+# 在 build 这个镜像时执行的操作
 RUN apt update
 RUN apt upgrade -y
 ```
