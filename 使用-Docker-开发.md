@@ -4,8 +4,6 @@
 
 我们提供 Docker 镜像作为 Windows 下的编译运行环境：把工程源代码保存在 Windows 文件夹中，下载配置了 geth-pbft 开发环境的 Docker 镜像，通过共享文件夹的方式实现在 Windows 环境中编辑源代码，在 docker 容器中编译运行项目。
 
-注：本方案作为备选开发方案
-
 ## Docker 安装及使用
 
 1. 在 BIOS 中 Enbale Virtualization。
