@@ -32,7 +32,22 @@ $docker images -a                  #列出所有镜像
 
 ## 其他
 - geth-pbft 镜像制作步骤
-  1. 编写 Dockerfile 文件，使用 hub 中已有的 Ubuntu16.04 镜像，提前下载 golang 的安装包（Ubuntu16.04 中 golang 的版本过低所以不使用 apt 安装，进入容器后下载安装也可以，此处写进 Dockerfile 在制作镜像时会自动解压到指定位置）。
+  1. 编写 Dockerfile 文件，使用 hub 中已有的 Ubuntu16.04 镜像，提前下载 golang 的安装包（Ubuntu16.04 中 golang 的版本过低所以不使用 apt 安装，进入容器后下载安装也可以，此处写进 Dockerfile 在制作镜像时会自动解压到指定位置）。Dockerfile 内容如下
+
+```
+# 说明该镜像以哪个镜像作为基础
+FROM ubuntu:16.04
+
+# 进入容器后的工作目录
+WORKDIR /root
+
+#复制当前文件夹内容到容器内目标文件夹中
+ADD ./go1.10.2.linux-amd64.tar.gz /usr/local/
+
+# 在build这个镜像时执行的操作
+RUN apt update
+RUN apt upgrade -y
+```
 
   2. 使用 `docker build -t ubuntu_go . `  构建镜像， 其中 -t 设置标签。
   
