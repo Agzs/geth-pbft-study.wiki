@@ -13,10 +13,10 @@ make shared_lib
 ### 3、拷贝/usr/local/lib目录
 注：以下命令需在root模式下进行
 ```bash
-cp librocksdb.so /usr/local/lib
-cp librocksdb.so.4 /usr/local/lib
-cp librocksdb.so.4.1 /usr/local/lib
-cp librocksdb.so.4.1.0 /usr/local/lib
+ln -fs librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so
+ln -fs librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4
+ln -fs librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4.1
+ln -fs librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4.1.0
 ```
 
 ### 4、配置新共享库目录
@@ -31,7 +31,7 @@ include ld.so.conf.d/*.conf
 ```bash
 # ldconfig
 ```
-可能会提示`/sbin/ldconfig.real: /usr/local/lib/librocksdb.so.4.1 is not a symbolic link`，但是`geth version`已经可以正常运行了
+
 
 ### 参考
 
