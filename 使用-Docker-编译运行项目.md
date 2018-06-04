@@ -6,15 +6,15 @@
 
 ## Docker 安装及使用
 
-1. 在BIOS中 Enbale Virtualization：进入 BIOS 中找到 System Security，然后进入找到 Virtualization 并 Enable，保存并重启。
+1. 在 BIOS 中 Enbale Virtualization：进入 BIOS 中找到 System Security，然后进入找到 Virtualization 并 Enable，保存并重启。
 
-2. 安装[Docker toolbox](https://docs.docker.com/toolbox/overview/)（win10专业版/企业版/教育版可安装[docker for windows](https://docs.docker.com/docker-for-windows/install/)，以下步骤适用于docker toolbox，使用docker for windows有些不同请自行修改）。
+2. 安装 [Docker toolbox](https://docs.docker.com/toolbox/overview/) （win10专业版/企业版/教育版可安装[docker for windows](https://docs.docker.com/docker-for-windows/install/)，以下步骤适用于docker toolbox，使用docker for windows有些不同请自行修改）。
 
-3. 运行**docker quickstart terminal**
+3. 运行 **docker quickstart terminal**
 
-4. 在terminal中运行`docker run -it -v /c/Users/xxx/src/:/root/go/src rkdghd/ubuntu_go:env bash`。此时便可以在 docker 容器中进行编译运行操作。 
+4. 在 terminal 中运行 `docker run -it -v /c/Users/xxx/src/:/root/go/src rkdghd/ubuntu_go:env bash`。此时便可以在 docker 容器中进行编译运行操作。 
    - -it 是两个参数：-i 和 -t，-i 表示打开并保持 stdout，-t 表示分配一个终端（pseudo-tty）。
-   - -v指定共享文件夹的映射，参数中冒号前的路径是 windows 的文件夹路径，冒号后的路径是 docker 容器中文件系统的路径。
+   - -v 指定共享文件夹的映射，参数中冒号前的路径是 windows 的文件夹路径，冒号后的路径是 docker 容器中文件系统的路径。
    - 注意 docker toolbox 被限制只能访问C:\Users下的文件夹，源代码应放在该文件夹下。
    - 这条命令有点长，可以考虑为它设置别名。
 
