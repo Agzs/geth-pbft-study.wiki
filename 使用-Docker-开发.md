@@ -55,10 +55,10 @@ RUN apt upgrade -y
 
   3. 与在 Ubuntu 下的操作一样，用 apt 安装 nano，在 /root 中的 .bashrc 文件最后加上 golang 的环境变量，还需安装gcc, g++, make, git, zlib1g-dev, libbz2-dev, libsnappy-dev, rocksdb, rocksdb的共享库安装见[此处](https://github.com/Agzs/geth-pbft-study/wiki/%E5%AE%89%E8%A3%85librocksdb.so.4.1%E7%9A%84%E5%85%B1%E4%BA%AB%E5%BA%93)，安装完毕后exit退出容器。
 
-  4. 保存更改后的容器到新的镜像，并上传至镜像仓库。
+  4. 保存更改后的容器到新的镜像，并上传镜像至官方的 Docker hub。
 ```bash
 $docker commit [container_id] [repository]:[tag]          #用更改后的容器创建新的镜像
 $docker login                                             #登录账户
-$docker tag [image_id] [username]/[repository]:[tag]      #为本地的image设置标签
-$docker push [username]/[repository]:[tag]                #发布image文件, 登录hub.docker.com可以看到已经发布的image文件
+$docker tag [image_id] [username]/[repository]:[tag]      #为本地的 image 设置标签
+$docker push [username]/[repository]:[tag]                #发布 image 文件, 登录 hub.docker.com 可以看到已经发布的 image 文件
 ```
