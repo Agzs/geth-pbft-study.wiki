@@ -14,8 +14,8 @@
 
 4. 在 terminal 中运行 `docker run -it -v /c/Users/xxx/src/:/root/go/src rkdghd/ubuntu_go:env bash`。此时便可以在 terminal 中进行编译运行操作。 
    - -it 是两个参数：-i 和 -t，-i 表示打开并保持 stdout，-t 表示分配一个终端（pseudo-tty）。
-   - -v 指定共享文件夹的映射，参数中冒号前的路径是 windows 的文件夹路径，冒号后的路径是 docker 容器中文件系统的路径。
-   - 注意 docker toolbox 被限制只能访问C:\Users下的文件夹，源代码应放在该文件夹下。
+   - -v 指定共享文件夹的映射，参数中冒号前的路径是 windows 的文件夹路径，需要改成自己系统中的路径，注意路径写法，冒号后的路径是 docker 容器中文件系统的路径。
+   - 注意 docker toolbox 被限制只能访问 C:\Users 下的文件夹，源代码应放在该文件夹下。
    - 这条命令有点长，可以考虑为它设置别名。
 
 
