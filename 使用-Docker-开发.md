@@ -14,7 +14,7 @@
 
 4. 第一次运行时，在 terminal 中运行 `docker run -it -v /c/Users/xxx/proj/:/root/go/ rkdghd/ubuntu_go:env bash`。此时便可以在 terminal 中进行编译运行操作。 
    - -it 是两个参数：-i 和 -t，-i 表示打开并保持 stdout，-t 表示分配一个终端（pseudo-tty）。
-   - -v 指定共享文件夹的映射：参数中冒号前的路径是 windows 的文件夹路径，需要改成自己系统中的路径，把工程代码文件放在这个目录下， 代码文件夹命名为 src； 冒号后的路径是 docker 容器中文件系统的路径。
+   - -v 指定共享文件夹的映射：参数中冒号前的路径是 windows 的文件夹路径，需要改成自己 windows 系统中的路径，把工程代码文件放在相应的目录下， 代码文件夹命名为 src； 冒号后的路径是 docker 容器中文件系统的路径，不需要修改。
    - 建议不要把 windows 系统的 `$GOPATH` 路径映射到 docker 容器中，而是另外创建一个新文件夹。
    - 注意 docker toolbox 被限制只能访问 C:\Users 下的文件夹，源代码应放在该文件夹下。
 5. 后续运行时，可以运行已经存在的 container，这样之前在 container 中的操作可以保留。
