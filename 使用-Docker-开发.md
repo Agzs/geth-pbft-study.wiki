@@ -17,7 +17,6 @@
    - -v 指定共享文件夹的映射：参数中冒号前的路径是 windows 的文件夹路径，需要改成自己系统中的路径，把工程代码文件放在这个目录下， 代码文件夹命名为 src； 冒号后的路径是 docker 容器中文件系统的路径。
    - 建议不要把 windows 系统的 `$GOPATH` 路径映射到 docker 容器中，而是另外创建一个新文件夹。
    - 注意 docker toolbox 被限制只能访问 C:\Users 下的文件夹，源代码应放在该文件夹下。
-   - 命令有点长，可以考虑为它设置别名。
 5. 后续运行时，可以运行已经存在的 container，这样之前在 container 中的操作可以保留。
    ```bash
    docker container start -i [container_id]
