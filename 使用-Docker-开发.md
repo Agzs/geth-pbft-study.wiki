@@ -2,7 +2,7 @@
 
 [一篇简单介绍 Docker 的文章](http://www.ruanyifeng.com/blog/2018/02/docker-tutorial.html)
 
-我们提供 Docker 容器作为 Windows 下的编译运行环境：把工程源代码保存在 Windows 文件夹中，下载配置了 geth-pbft 开发环境的 Docker 镜像，运行 Docker 容器，通过共享文件夹的方式实现在 Windows 环境中编辑源代码，在容器中编译运行项目。
+我们可使用 Docker 作为 Windows 下的编译运行环境：工程源代码保存在 Windows 系统中文件夹内，编译运行环境在 Docker 容器（container）内，通过共享文件夹的方式实现在 Windows 系统中编辑源代码，在容器中编译运行项目。
 
 ## Windows 系统中 Docker 安装及使用
 
