@@ -10,15 +10,16 @@
 
 2. 安装 [Docker toolbox](https://docs.docker.com/toolbox/overview/) （win10专业版/企业版/教育版可安装[docker for windows](https://docs.docker.com/docker-for-windows/install/)，以下步骤适用于docker toolbox，使用docker for windows有些不同请自行修改）。
 
-3. 运行 **docker quickstart terminal**
+3. 运行 **docker quickstart terminal**， 由于这个 terminal 不支持粘贴，运行完成配置后关闭即可。
 
-4. 第一次运行时，在 terminal 中运行 `docker run -it -v /c/Users/xxx/proj/:/root/go/ rkdghd/ubuntu_go:env bash`。此时便可以在 terminal 中进行编译运行操作。 
+4. 第一次运行时，在 cmd 或 powershell 中运行 `docker run -it -v /c/Users/xxx/proj/:/root/go/ rkdghd/ubuntu_go:env bash`。此时便可以在 docker container 中进行编译运行操作。 
    - -it 是两个参数：-i 和 -t，-i 表示打开并保持 stdout，-t 表示分配一个终端（pseudo-tty）。
    - -v 指定共享文件夹的映射：参数中冒号前的路径是 windows 的文件夹路径，需要改成自己 windows 系统中的路径，把工程代码文件放在相应的目录下， 代码文件夹命名为 src； 冒号后的路径是 docker 容器中文件系统的路径，不需要修改。
    - 建议不要把 windows 系统的 `$GOPATH` 路径映射到 docker 容器中，而是另外创建一个新文件夹。
    - 注意 docker toolbox 被限制只能访问 C:\Users 下的文件夹，源代码应放在该文件夹下。
 5. 后续运行时，可以运行已经存在的 container，这样之前在 container 中的操作可以保留。
    ```bash
+   docker container ps -a
    docker container start -i [container_id]
    ```
 
@@ -40,6 +41,7 @@ $docker container ls --all         # 列出所有容器
 $docker ps                         # 与 docker container ls 效果一样
 $docker images -a                  # 列出所有镜像
 ```
+可在命令后增加 --help 参数查看帮助信息。
 
 ## 其他
 - 在 Ubuntu 系统中制作镜像步骤
@@ -72,5 +74,4 @@ Dockerfile 内容如下
   ```
 - 待解决问题
 
-  + 测试时发现在 docker quickstart terminal 中可以复制但不能粘贴，对操作带来一定麻烦。 
   + 目前只能运行一个节点，多个节点如何运行尚待解决，可考虑让 docker container 运行在后台，使用 ssh 连接到 container 中。
