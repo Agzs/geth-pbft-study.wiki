@@ -31,3 +31,8 @@ include ld.so.conf.d/*.conf
 ```bash
 # ldconfig
 ```
+### 6、复制头文件
+```bash
+cd include
+cp rocksdb /usr/include/ -r
+```
