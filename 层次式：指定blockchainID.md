@@ -1,7 +1,7 @@
 ### 链号设置
 注：2018.02.03 push 到 levelpbft
 
-大体思路：类似于`networkid`一样，在命令行运行`geth`时，指定命令参数选项‘--blockchainid'指定链号
+大体思路：类似于`networkid`一样，在命令行运行`geth`时，指定命令参数选项`--blockchainid`指定链号
 
 ### 1、cmd/geth/main.go 
 添加`utils.BlockchainIdFlag`,增添命令参数选项
