@@ -77,10 +77,10 @@ Dockerfile 内容如下
       && apt purge git -y \
       && apt autoremove -y \
       && mkdir -p /root/go/bin \
-      && echo "GOROOT=/usr/local/go" >> /root/.bashrc \
-      && echo "GOPATH=/root/go" >> /root/.bashrc \
-      && echo "GOBIN=/root/go/bin" >> /root/.bashrc \
-      && echo "PATH=$PATH:$GOPATH/bin:$GOROOT/bin" >> /root/.bashrc
+      && echo "export GOROOT=/usr/local/go" >> /root/.bashrc \
+      && echo "export GOPATH=/root/go" >> /root/.bashrc \
+      && echo "export GOBIN=/root/go/bin" >> /root/.bashrc \
+      && echo "export PATH=$PATH:/root/go/bin:/usr/local/go/bin" >> /root/.bashrc
   ```
 
   2. 执行 `docker build -t ubuntu_go . `  构建镜像， 其中 -t 设置标签。
@@ -93,7 +93,7 @@ Dockerfile 内容如下
   $docker push [username]/[repository]:[tag]                # 发布 image 文件, 登录 hub.docker.com 可以看到已经发布的 image 文件
   ```
 
-  可执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go bash` 用刚生成的镜像运行一个容器并启用 bash。
+  可执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go:latest bash` 用刚生成的镜像运行一个容器并启用 bash。
 
 - 待解决问题
 
