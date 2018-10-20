@@ -48,29 +48,49 @@ $docker images -a                  # 列出所有镜像
   1. 编写 Dockerfile 文件，使用 hub 中已有的 Ubuntu16.04 镜像，提前下载 golang 的安装包（Ubuntu16.04 中 golang 的版本过低所以不使用 apt 安装，进入容器后下载安装也可以，此处写进 Dockerfile 在制作镜像时会自动解压到指定位置）。
 Dockerfile 内容如下
   ```
-  # 说明该镜像以哪个镜像作为基础
-  FROM ubuntu:16.04
-  # 进入容器后的工作目录
-  WORKDIR /root
-  # 复制当前文件夹内容到容器内目标文件夹中
-  ADD ./go1.10.2.linux-amd64.tar.gz /usr/local/
-  # 在 build 这个镜像时执行的操作
-  RUN apt update
+# 说明该镜像以哪个镜像作为基础
+FROM ubuntu:bionic
+# 进入容器后的工作目录
+WORKDIR /root
+# 复制当前文件夹内容到容器内目标文件夹中
+ADD ./go1.10.2.linux-amd64.tar.gz /usr/local/
+# 在 build 这个镜像时执行的操作，先更换源，再安装需要的软件
+RUN apt update && apt install -y --reinstall ca-certificates \
+    && mv /etc/apt/sources.list /etc/apt/sources.list.bak \
+    && echo "deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic main restricted universe multiverse" > /etc/apt/sources.list \
+    && echo "deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-updates main restricted universe multiverse" >> /etc/apt/sources.list \
+    && echo "deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-backports main restricted universe multiverse" >> /etc/apt/sources.list \
+    && echo "deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-security main restricted universe multiverse" >> /etc/apt/sources.list \
+    && apt update && apt install -y gcc g++ make zlib1g-dev libbz2-dev libsnappy-dev git \
+    && git clone https://github.com/facebook/rocksdb.git && cd rocksdb && git checkout 4.1.fb && make shared_lib \
+    && rm .git -rf \
+    && ln -sf /rocksdb/librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so \
+    && ln -sf /rocksdb/librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4 \
+    && ln -sf /rocksdb/librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4.1 \
+    && ln -sf /rocksdb/librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so.4.1.0 \
+    && cp include/rocksdb /usr/include/ -r && ldconfig \
+    && rm /var/cache/apt/archives/* -rf \
+    && apt purge git -y \
+    && apt autoremove \
+    && mkdir -p /root/go/bin \
+    && echo "GOROOT=/usr/local/go" >> /root/.bashrc \
+    && echo "GOPATH=/root/go" >> /root/.bashrc \
+    && echo "GOBIN=/root/go/bin" >> /root/.bashrc \
+    && echo "PATH=$PATH:$GOPATH/bin:$GOROOT/bin" >> /root/.bashrc
   ```
 
   2. 执行 `docker build -t ubuntu_go . `  构建镜像， 其中 -t 设置标签。
-  
-  3. 执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go:latest bash` 用刚生成的镜像运行一个容器并启用 bash。
-
-  4. 与在 Ubuntu 下的操作一样，用 apt 安装 nano，在 /root 中的 .bashrc 文件最后加上 golang 的环境变量，还需安装gcc, g++, make, git, zlib1g-dev, libbz2-dev, libsnappy-dev, rocksdb, rocksdb 的共享库安装见[此处](https://github.com/Agzs/geth-pbft-study/wiki/%E5%AE%89%E8%A3%85librocksdb.so.4.1%E7%9A%84%E5%85%B1%E4%BA%AB%E5%BA%93)，安装完毕后 exit 退出容器。
-
-  5. 保存更改后的容器到新的镜像，并上传镜像至官方的 Docker hub。
+ 
+  3. 保存更改后的容器到新的镜像，并上传镜像至官方的 Docker hub。
   ```bash
   $docker commit [container_id] [repository]:[tag]          # 用更改后的容器创建新的镜像
   $docker login                                             # 登录账户
   $docker tag [image_id] [username]/[repository]:[tag]      # 为本地的 image 设置标签
   $docker push [username]/[repository]:[tag]                # 发布 image 文件, 登录 hub.docker.com 可以看到已经发布的 image 文件
   ```
+
+  4. 可执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go bash` 用刚生成的镜像运行一个容器并启用 bash。
+
 - 待解决问题
 
   + 目前只能运行一个节点，多个节点如何运行尚待解决。
