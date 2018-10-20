@@ -12,7 +12,7 @@
 
 3. 运行 **docker quickstart terminal**， 由于这个 terminal 不支持粘贴，运行完成配置后关闭即可。
 
-4. 第一次运行时，在 cmd 或 powershell 中运行 `docker run -it -v /c/Users/xxx/proj/:/root/go/ rkdghd/ubuntu_go:env bash`。此时便可以在 docker container 中进行编译运行操作。 
+4. 第一次运行时，在 cmd 或 powershell 中运行 `docker run -it -v /c/Users/xxx/proj/:/root/go/ rkdghd/ubuntu_go:latest bash`。此时便可以在 docker container 中进行编译运行操作。 
    - -it 是两个参数：-i 和 -t，-i 表示打开并保持 stdout，-t 表示分配一个终端（pseudo-tty）。
    - -v 指定共享文件夹的映射：参数中冒号前的路径是 windows 的文件夹路径，需要改成自己 windows 系统中的路径，把工程代码文件放在相应的目录下， 代码文件夹命名为 src； 冒号后的路径是 docker 容器中文件系统的路径，不需要修改。
    - 建议不要把 windows 系统的 `$GOPATH` 路径映射到 docker 容器中，而是另外创建一个新文件夹。
@@ -36,10 +36,10 @@
 ```bash
 $docker rm <container_id>          # 删除容器
 $docker rmi <image_id>             # 删除镜像
-$docker container ls               # 列出运行中的容器
-$docker container ls --all         # 列出所有容器
-$docker ps                         # 与 docker container ls 效果一样
-$docker images -a                  # 列出所有镜像
+$docker ps                         # 列出运行中的容器
+$docker ps -a                      # 列出所有容器
+$docker images                     # 列出所有镜像
+$docker images -a                  # 列出所有镜像（包括中间镜像）
 ```
 可在命令后增加 --help 参数查看帮助信息。
 
