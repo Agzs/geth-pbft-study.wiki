@@ -93,7 +93,7 @@ Dockerfile 内容如下
   $docker push [username]/[repository]:[tag]                # 发布 image 文件, 登录 hub.docker.com 可以看到已经发布的 image 文件
   ```
 
-  4. 可执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go bash` 用刚生成的镜像运行一个容器并启用 bash。
+  可执行 `docker run -it -v $HOME/go/:/root/go ubuntu_go bash` 用刚生成的镜像运行一个容器并启用 bash。
 
 - 待解决问题
 
