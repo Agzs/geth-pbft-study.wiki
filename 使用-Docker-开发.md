@@ -52,11 +52,8 @@ Dockerfile 内容如下
   FROM ubuntu:bionic
   # 进入容器后的工作目录
   WORKDIR /root
-  # 复制当前文件夹内容到容器内目标文件夹中
-  ADD ./go1.10.2.linux-amd64.tar.gz /usr/local/
   # 在 build 这个镜像时执行的操作，先更换源，再安装需要的软件
   RUN apt update && apt install -y --reinstall ca-certificates \
-      && mv /etc/apt/sources.list /etc/apt/sources.list.bak \
       && echo "deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic main restricted universe multiverse" > 
   /etc/apt/sources.list \
       && echo "deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-updates main restricted universe multiverse" >> 
@@ -65,7 +62,8 @@ Dockerfile 内容如下
   /etc/apt/sources.list \
       && echo "deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ bionic-security main restricted universe multiverse" >> 
   /etc/apt/sources.list \
-      && apt update && apt install -y gcc g++ make zlib1g-dev libbz2-dev libsnappy-dev git \
+      && apt update && apt install -y gcc g++ make zlib1g-dev libbz2-dev libsnappy-dev git curl \
+      && curl -SL https://www.golangtc.com/static/go/1.9.2/go1.9.2.linux-amd64.tar.gz | tar -xzC /usr/local/ \
       && git clone https://github.com/facebook/rocksdb.git && cd rocksdb && git checkout 4.1.fb && make shared_lib \
       && rm .git -rf \
       && ln -sf /rocksdb/librocksdb.so.4.1.0 /usr/local/lib/librocksdb.so \
