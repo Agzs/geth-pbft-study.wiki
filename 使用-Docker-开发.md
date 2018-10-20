@@ -75,7 +75,7 @@ Dockerfile 内容如下
       && cp include/rocksdb /usr/include/ -r && ldconfig \
       && rm /var/cache/apt/archives/* -rf \
       && apt purge git -y \
-      && apt autoremove \
+      && apt autoremove -y \
       && mkdir -p /root/go/bin \
       && echo "GOROOT=/usr/local/go" >> /root/.bashrc \
       && echo "GOPATH=/root/go" >> /root/.bashrc \
