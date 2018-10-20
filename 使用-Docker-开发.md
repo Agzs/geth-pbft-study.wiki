@@ -55,7 +55,7 @@ Dockerfile 内容如下
   # 复制当前文件夹内容到容器内目标文件夹中
   ADD ./go1.10.2.linux-amd64.tar.gz /usr/local/
   # 在 build 这个镜像时执行的操作
-  RUN apt update && apt upgrade -y
+  RUN apt update
   ```
 
   2. 执行 `docker build -t ubuntu_go . `  构建镜像， 其中 -t 设置标签。
