@@ -45,8 +45,7 @@ $docker images -a                  # 列出所有镜像（包括中间镜像）
 
 ## 其他
 - 在 Ubuntu 系统中制作镜像步骤
-  1. 编写 Dockerfile 文件，使用 hub 中已有的 Ubuntu18.04 镜像，提前下载 golang 的安装包，此处写进 Dockerfile 在制作镜像时会自动解压到指定位置）。
-Dockerfile 内容如下
+  1. 编写 Dockerfile 文件，使用 hub 中已有的 Ubuntu18.04 镜像，Dockerfile 内容如下
   ```
   # 说明该镜像以哪个镜像作为基础
   FROM ubuntu:bionic
