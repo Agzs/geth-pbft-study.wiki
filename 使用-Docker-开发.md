@@ -19,8 +19,8 @@
    - 注意 docker toolbox 被限制只能访问 C:\Users 下的文件夹，源代码应放在该文件夹下。
 5. 后续运行时，可以运行已经存在的 container，这样之前在 container 中的操作可以保留。
    ```bash
-   docker container ps -a
-   docker container start -i [container_id]
+   docker ps -a
+   docker start -i [container_id]
    ```
 
 ### 运行
@@ -31,7 +31,7 @@
 
 [转账交易](https://github.com/Agzs/geth-pbft-study/wiki/%E4%BA%A4%E6%98%93%E6%B5%8B%E8%AF%95)
 
-### Docker 日常使用基本命令
+### Docker 日常管理基本命令
 
 ```bash
 $docker rm <container_id>          # 删除容器
