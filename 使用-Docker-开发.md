@@ -83,9 +83,9 @@ Dockerfile 内容如下
 
   2. 执行 `docker build -t ubuntu_go . `  构建镜像， 其中 -t 设置标签。
  
-  3. 保存更改后的容器到新的镜像，并上传镜像至官方的 Docker hub。
+  3. 上传镜像至 Docker hub。
   ```bash
-  $docker commit [container_id] [repository]:[tag]          # 用更改后的容器创建新的镜像
+  # $docker commit [container_id] [repository]:[tag]          # 用更改后的容器创建新的镜像
   $docker login                                             # 登录账户
   $docker tag [image_id] [username]/[repository]:[tag]      # 为本地的 image 设置标签
   $docker push [username]/[repository]:[tag]                # 发布 image 文件, 登录 hub.docker.com 可以看到已经发布的 image 文件
