@@ -60,8 +60,6 @@
 
 [Comma-Ok断言](https://github.com/Agzs/geth-pbft-study/wiki/comma-ok)
 
-[go项目包管理](https://github.com/Agzs/geth-pbft-study/wiki/go%E9%A1%B9%E7%9B%AE%E5%8C%85%E7%AE%A1%E7%90%86)
-
 ## dev
 
 [Git merge](https://github.com/Agzs/geth-pbft-study/wiki/git-merge)
