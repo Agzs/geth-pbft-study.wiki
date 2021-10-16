@@ -66,6 +66,10 @@
 
 [Git pull撤销误操作](https://github.com/Agzs/geth-pbft-study/wiki/git-pull-%E6%92%A4%E9%94%80%E8%AF%AF%E6%93%8D%E4%BD%9C)
 
+[Git同步forked仓库](https://github.com/Agzs/geth-pbft-study/wiki/git-sync)
+
+[Git迁移仓库](https://github.com/Agzs/geth-pbft-study/wiki/git-move)
+
 [循环导包问题](https://github.com/Agzs/geth-pbft-study/wiki/solve-reported-error)
 
 [git上传大文件](https://github.com/Agzs/geth-pbft-study/wiki/git-lfs-%E4%B8%8A%E4%BC%A0%E5%A4%A7%E4%BA%8E100MB%E6%96%87%E4%BB%B6)
