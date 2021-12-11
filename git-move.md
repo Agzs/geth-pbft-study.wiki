@@ -38,3 +38,12 @@ git branch -r
 //更换地址
 git remote set-url origin http://10.11.9.110:8888/blockchain/xuperchain.git
 ```
+
+7). 迁移wiki
+```
+git clone https://github.com/Homebrew/homebrew.wiki.git
+cd homebrew.wiki
+
+git push https://gitlab.com/adambrenecki/test-project.wiki.git
+```
+
