@@ -70,6 +70,8 @@
 
 [Git迁移仓库](https://github.com/Agzs/geth-pbft-study/wiki/git-move)
 
+[指定protoc/protoc-gen-go版本](https://github.com/Agzs/geth-pbft-study/wiki/go%E9%85%8D%E7%BD%AEprotoc-protoc-gen-go)
+
 [循环导包问题](https://github.com/Agzs/geth-pbft-study/wiki/solve-reported-error)
 
 [git上传大文件](https://github.com/Agzs/geth-pbft-study/wiki/git-lfs-%E4%B8%8A%E4%BC%A0%E5%A4%A7%E4%BA%8E100MB%E6%96%87%E4%BB%B6)
